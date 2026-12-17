@@ -1,754 +1,613 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light" data-lang="ar">
+<html lang="ar" dir="rtl" data-lang="ar" data-type="service">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مي مريكي | محللة بيانات تنفيذية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #C9A84C;
-            --gold-light: #E8C96E;
-            --gold-pale: #F5E9CC;
-            --gold-glow: rgba(201,168,76,0.15);
-            --ink: #1A1714;
-            --ink-soft: #3D3530;
-            --ink-muted: #7A6F68;
-            --paper: #FAF8F5;
-            --paper-warm: #F3EFE8;
-            --paper-mid: #EDE8DE;
-            --border: rgba(201,168,76,0.2);
-            --border-strong: rgba(201,168,76,0.4);
-            --shadow: 0 4px 32px rgba(26,23,20,0.08);
-            --shadow-lg: 0 20px 80px rgba(26,23,20,0.12);
-            --nav-bg: rgba(250,248,245,0.94);
-            --card-bg: #FFFFFF;
-            --section-alt: #F3EFE8;
-            --text-primary: #1A1714;
-            --text-secondary: #3D3530;
-            --text-muted: #7A6F68;
-            --hero-bg: linear-gradient(150deg, #FAF8F5 0%, #F0EBE0 50%, #E8DFD0 100%);
-            --contact-bg: #1A1714;
-        }
-        [data-theme="dark"] {
-            --ink: #F0EBE0; --ink-soft: #D4C9B8; --ink-muted: #9A8F85;
-            --paper: #0F0D0B; --paper-warm: #171410; --paper-mid: #201C18;
-            --border: rgba(201,168,76,0.15); --border-strong: rgba(201,168,76,0.3);
-            --shadow: 0 4px 32px rgba(0,0,0,0.3); --shadow-lg: 0 20px 80px rgba(0,0,0,0.5);
-            --nav-bg: rgba(15,13,11,0.94); --card-bg: #1A1612; --section-alt: #141210;
-            --text-primary: #F0EBE0; --text-secondary: #D4C9B8; --text-muted: #9A8F85;
-            --hero-bg: linear-gradient(150deg, #0F0D0B 0%, #181410 50%, #1E1A14 100%);
-            --gold-pale: rgba(201,168,76,0.08); --contact-bg: #0A0806;
-        }
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; font-size: 16px; }
-        body { font-family: 'Tajawal', sans-serif; background: var(--paper); color: var(--text-primary); overflow-x: hidden; transition: background 0.4s ease, color 0.4s ease; }
-        [data-lang="en"] .ar { display: none !important; }
-        [data-lang="ar"] .en { display: none !important; }
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Zly16auWP0hL6PtNWTICUCwfHeABZdfbu/R1yKDq1kI=' 'sha256-obIFWM6bwjlpsxKvhFZFceHjefckICMtQypKLf/E0jE=' 'sha256-RBTNbcWW3FYt8e9vVgLk4BlsLF7xwd9D8aZsbA/9pyQ=' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://*.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22340%20440%20900%20900%22%3E%3Cpath%20fill%3D%22%23fff1ba%22%20d%3D%22M794.1%20589.8L750.1%20526.5L752.5%20524.5C757.3%20520.6%20779.7%20508.5%20793.5%20502.4C834.6%20484.3%20874.7%20476.0%20920.5%20476.1C937.9%20476.1%20963.2%20477.9%20964.5%20479.2C964.8%20479.4%20958.8%20513.8%20951.3%20555.6L937.7%20631.5L919.6%20631.5C892.4%20631.6%20871.7%20636.4%20848.9%20648.1C843.7%20650.8%20839.1%20653.0%20838.8%20653.0C838.4%20653.0%20818.3%20624.5%20794.1%20589.8Z%22/%3E%3Cpath%20fill%3D%22%23ffde59%22%20d%3D%22M804.4%20695.5C804.4%20684.0%20804.6%20679.4%20804.7%20685.3C804.9%20691.2%20804.9%20700.7%20804.7%20706.3C804.6%20711.9%20804.4%20707.0%20804.4%20695.5ZM1036.8%20683.0C1020.9%20664.0%20989.2%20643.9%20965.0%20637.4C961.4%20636.4%20958.4%20635.5%20958.2%20635.4C957.8%20635.2%20985.0%20483.7%20985.5%20483.2C986.1%20482.5%201006.3%20488.0%201019.5%20492.4C1065.1%20507.7%201106.3%20533.2%201140.5%20567.5C1154.7%20581.7%201170.6%20600.8%201169.3%20602.0C1168.2%20603.0%201042.9%20690.0%201042.7%20689.9C1042.6%20689.9%201039.9%20686.8%201036.8%20683.0Z%22/%3E%3Cpath%20fill%3D%22%23ffdba8%22%20d%3D%22M1151.5%20819.2L1076.5%20805.7L1076.4%20786.1C1076.3%20758.2%201072.5%20741.9%201060.5%20717.7L1055.1%20707.0L1064.8%20700.2C1078.2%20690.7%201179.2%20620.5%201180.7%20619.6C1183.9%20617.7%201203.8%20655.8%201213.4%20682.2C1228.0%20722.6%201234.5%20770.0%201231.0%20811.0C1229.4%20829.2%201228.9%20833.0%201227.6%20832.9C1227.0%20832.8%201192.8%20826.7%201151.5%20819.2Z%22/%3E%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M961.8%20988.6C952.8%20986.2%20946.0%20979.7%20942.4%20970.0C940.0%20963.7%20940.0%20951.0%20942.4%20944.0C947.3%20929.3%20960.0%20908.5%20977.0%20887.0C1010.8%20844.3%201024.3%20824.1%201025.6%20814.8C1027.4%20801.4%201015.1%20795.6%20997.4%20801.6C977.8%20808.1%20956.2%20823.6%20930.0%20849.9C892.2%20888.0%20861.8%20929.3%20839.4%20973.2L832.9%20986.0L815.4%20986.0L797.9%20986.0L801.1%20980.2C811.8%20961.4%20828.1%20935.6%20861.3%20885.3C897.9%20829.7%20904.5%20815.5%20898.5%20805.3C893.2%20796.4%20879.9%20797.0%20859.5%20807.1C843.2%20815.1%20832.6%20823.3%20812.4%20843.4C775.4%20880.3%20735.3%20934.6%20711.5%20980.3L708.5%20986.0L690.7%20986.0L672.8%20986.0L675.1%20982.2C676.4%20980.2%20692.5%20954.9%20710.9%20926.0C769.2%20834.5%20773.4%20827.8%20783.1%20812.3L792.5%20797.0L809.2%20797.0L826.0%20797.0L817.7%20808.8C777.7%20864.9%20754.7%20897.7%20754.3%20898.8C753.2%20901.6%20755.3%20899.3%20766.7%20885.2C819.9%20819.8%20853.2%20794.7%20888.6%20793.2C902.0%20792.7%20907.6%20794.1%20914.3%20800.1C921.8%20806.6%20924.4%20817.9%20921.0%20828.5C917.3%20840.1%20904.2%20861.9%20885.6%20887.4C880.8%20893.9%20877.2%20899.5%20877.5%20899.8C877.8%20900.1%20878.1%20900.1%20878.3%20899.9C912.8%20850.3%20959.5%20808.6%20994.2%20796.4C1003.8%20792.9%201020.9%20792.0%201029.1%20794.3C1042.5%20798.2%201050.1%20812.4%201047.0%20827.6C1043.8%20843.2%201035.4%20857.1%201002.6%20901.4C974.7%20939.2%20965.7%20953.5%20962.9%20964.3C959.7%20977.1%20968.0%20985.2%20981.9%20982.9C1014.8%20977.6%201064.0%20933.9%201121.9%20858.5C1128.7%20849.7%201134.4%20842.4%201134.5%20842.2C1134.7%20842.0%201135.8%20842.3%201136.9%20843.0C1139.0%20844.1%201138.6%20844.7%201129.3%20856.8C1053.3%20956.1%20999.2%20998.7%20961.8%20988.6ZM349.0%20863.2C349.0%20860.9%20349.8%20860.1%20354.3%20858.0C364.0%20853.3%20367.9%20844.1%20370.0%20820.9C371.2%20806.5%20371.3%20656.2%20370.0%20642.1C368.3%20623.3%20364.6%20615.7%20354.6%20610.4C348.0%20607.0%20346.9%20603.3%20351.8%20601.1C378.9%20588.6%20395.6%20582.0%20397.7%20582.9L400.0%20584.0L400.0%20608.1C400.0%20621.3%20400.3%20632.0%20400.8%20631.8C401.2%20631.6%20405.0%20629.0%20409.3%20626.0C440.8%20603.7%20473.4%20588.2%20498.6%20583.5C510.9%20581.1%20535.2%20581.9%20546.4%20584.9C570.9%20591.4%20588.9%20608.4%20596.2%20631.8C596.9%20634.1%20597.8%20636.0%20598.1%20636.0C598.4%20636.0%20601.8%20633.6%20605.6%20630.6C636.5%20606.7%20672.8%20588.7%20700.6%20583.5C712.9%20581.1%20737.1%20581.9%20748.5%20584.9C783.4%20594.1%20801.1%20619.8%20804.0%20665.5C805.0%20680.1%20805.3%20716.0%20804.5%20716.0C804.3%20716.0%20801.4%20714.3%20798.1%20712.2C794.9%20710.1%20788.3%20706.6%20783.6%20704.5L775.0%20700.6L775.0%20685.0C775.0%20635.8%20759.5%20608.2%20726.5%20598.8C714.3%20595.4%20694.4%20595.6%20679.6%20599.4C656.5%20605.3%20631.1%20618.4%20605.5%20637.8C602.2%20640.3%20599.4%20642.4%20599.3%20642.5C599.2%20642.5%20599.7%20646.6%20600.5%20651.5C601.7%20658.7%20602.0%20674.1%20602.0%20730.0C602.1%20823.1%20603.0%20837.5%20610.0%20849.7C612.5%20854.0%20613.9%20855.3%20618.9%20857.7C624.1%20860.1%20624.9%20860.9%20624.9%20863.2L625.0%20866.0L588.0%20866.0L551.0%20866.0L551.0%20863.1C551.0%20860.6%20551.6%20860.0%20554.5%20859.0C562.5%20856.4%20567.5%20849.2%20570.6%20835.9C572.2%20829.3%20572.4%20820.4%20572.7%20751.5C573.0%20699.1%20572.8%20671.5%20572.0%20665.0C567.7%20628.2%20551.7%20606.0%20524.3%20598.9C491.7%20590.6%20455.5%20601.3%20410.7%20632.8L399.9%20640.4L400.3%20732.9C400.7%20834.1%20400.8%20835.8%20406.6%20847.8C409.4%20853.5%20415.0%20858.4%20420.1%20859.5C422.5%20860.0%20423.0%20860.7%20423.0%20863.1L423.0%20866.0L386.0%20866.0L349.0%20866.0L349.0%20863.2Z%22/%3E%3C/svg%3E">
+<title>مي مريكي | محللة بيانات</title>
+<meta name="claude:search" content="A personal portfolio website for a data analyst, designed as a calm analytics dashboard in deep indigo and soft grey with gold highlights, following a 60-30-10 colour split, in light and dark with a side navigation rail. Visitors see an animated dotted globe feeding data into a server, and switch between an overview with key figures and a career timeline, an about page, experience, portfolio projects and contact. Bilingual Arabic and English, similar to an admin dashboard or BI report.">
+<meta name="description" content="مي مريكي، محللة بيانات في مكة المكرمة. لوحات مؤشرات تنفيذية، تقارير أداء، Power BI وSQL وExcel المتقدم.">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مي مريكي | محللة بيانات">
+<meta property="og:description" content="أحوّل البيانات إلى قرارات: لوحات مؤشرات تنفيذية وتقارير أداء تعتمد عليها الإدارة العليا.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="May Mariki | Data Analyst">
+<meta name="twitter:description" content="Executive dashboards, KPI tracking and performance reporting.">
+<meta name="twitter:image" content="og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* tasteskill-style build: kind = service (a data analyst people hire). Deal (manual, client's own colours):
+   palette = client identity (60 #ffffff / 30 #fff6dc / 10 #ffde59 + #ffdba8, dark band #111111), type = IBM Plex Sans Arabic,
+   radius = soft, buttons = solid, nav = nav-split, rhythm = dark-band, close = close-type, mark = initial,
+   moments = word-highlight (statement) + peek-list (projects). No photographs supplied: the hero picture is the client's own animation. */
+*{box-sizing:border-box}html,body{margin:0}
+:root{
+  --bg:#ffffff;--panel:#fffaf0;--panel2:#fff6dc;--line:#efe4c8;--ink:#111111;--muted:#5a564c;
+  --accent:#ffde59;--accent2:#ffdba8;--accent-ink:#9a6400;--dark:#111111;--dark2:#1e1e1e;--on-dark:#f7f4ec;--on-dark-mu:#bab4a6;
+  --teal-soft:#f0e2bb;
+  --nav:72px;--padt:120px;--padb:72px;--gut:80px;--r:18px;--r-in:12px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ar:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (max-width:639px){:root{--nav:56px;--padt:96px;--padb:48px;--gut:20px}}
+@media (min-width:640px) and (max-width:1023px){:root{--gut:48px}}
+html{scroll-padding-top:0;scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.7 var(--ar);background:var(--bg);color:var(--ink);overflow-x:clip}
+[data-lang=en] .ar,[data-lang=ar] .en{display:none!important}
+h1,h2,h3{font-family:var(--ar);line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.n,[dir=ltr] .n{font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"zero" 1}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{position:relative;z-index:1;width:100%;max-width:calc(1280px + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
 
-        /* NAV */
-        nav { position: fixed; top: 0; inset-inline: 0; z-index: 1000; height: 72px; background: var(--nav-bg); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: all 0.4s ease; }
-        nav.scrolled { height: 60px; box-shadow: var(--shadow); }
-        .nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .logo-mark { width: 38px; height: 38px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 18px; color: white; flex-shrink: 0; }
-        .logo-text { font-family: 'Cairo', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-primary); line-height: 1.1; }
-        .nav-links { display: flex; list-style: none; gap: 8px; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: all 0.25s; white-space: nowrap; }
-        .nav-links a:hover { color: var(--text-primary); background: var(--gold-pale); }
-        .nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-        .nav-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.25s; font-family: 'Cairo', sans-serif; font-weight: 600; font-size: 12px; }
-        .nav-btn:hover { background: var(--gold); border-color: var(--gold); color: white; }
+/* Header: fixed, split nav */
+.skip-link{position:absolute;inset-inline-start:var(--gut);top:-60px;padding:10px 16px;border-radius:var(--r-in);background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;z-index:5}
+.skip-link:focus{top:12px}
+header.nav{position:fixed;inset:0 0 auto;height:var(--nav);z-index:20;background:rgb(255 255 255 / .88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header.nav .wrap{height:100%;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;min-height:44px}
+.brand .logo{height:40px;width:auto;display:block;color:var(--ink)}
+@media (max-width:639px){.brand .logo{height:34px}}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{position:relative;padding:10px 14px;text-decoration:none;font-weight:500;font-size:16px;color:var(--muted);min-height:44px;display:flex;align-items:center;transition:color .2s}
+.links a::after{content:"";position:absolute;inset-inline:14px;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:var(--o,right);transition:transform .3s var(--ease)}
+[dir=ltr] .links a::after{--o:left}
+.links a:hover{color:var(--ink)}.links a:hover::after{transform:scaleX(1)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-in);border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 16px/1 var(--ar);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .18s var(--ease),background-color .18s,box-shadow .18s}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:var(--ink);box-shadow:0 10px 22px -12px hsl(46 95% 45% / .7)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn.ghost{border-color:var(--line)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.97)}
+.menu{display:none}
+@media (max-width:899px){
+  .links,.tools .hide-m{display:none}
+  .tools{margin-inline-start:auto}
+  .menu{display:inline-flex}
+  header.nav.open .links{display:flex;position:fixed;inset:var(--nav) 0 0;flex-direction:column;gap:0;padding:24px var(--gut);background:var(--bg);margin:0}
+  header.nav.open .links a{font-size:24px;font-weight:700;color:var(--ink);min-height:64px;border-bottom:1px solid var(--line);padding-inline:0}
+  header.nav.open .links a::after{display:none}
+}
 
-        /* HERO */
-        .hero { min-height: 100vh; padding-top: 72px; background: var(--hero-bg); display: flex; align-items: center; position: relative; overflow: hidden; }
-        .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, var(--gold-glow) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 40%); pointer-events: none; }
-        .hero-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px); background-size: 60px 60px; opacity: 0.4; pointer-events: none; }
-        .hero-inner { max-width: 1340px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center; position: relative; z-index: 1; width: 100%; }
-        .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; background: var(--gold-pale); border: 1px solid var(--border-strong); border-radius: 100px; padding: 6px 16px 6px 20px; margin-bottom: 28px; font-size: 13px; font-family: 'DM Mono', monospace; color: var(--gold); font-weight: 500; letter-spacing: 0.03em; }
-        .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
-        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
-        .hero-headline { font-family: 'Cairo', sans-serif; font-size: clamp(36px, 4vw, 58px); font-weight: 900; line-height: 1.50; color: var(--text-primary); margin-bottom: 24px; letter-spacing: -0.01em; }
-        .hero-headline .gold-word { color: var(--gold); position: relative; }
-        .hero-headline .gold-word::after { content: ''; position: absolute; bottom: 2px; inset-inline: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); border-radius: 2px; }
-        .hero-sub { font-size: 18px; line-height: 1.85; color: var(--text-muted); margin-bottom: 44px; max-width: 560px; }
-        .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
-        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-family: 'Tajawal', sans-serif; }
-        .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #1A1714; box-shadow: 0 4px 20px rgba(201,168,76,0.3); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.45); }
-        .btn-secondary { background: transparent; color: var(--text-primary); border: 1.5px solid var(--border-strong); }
-        .btn-secondary:hover { background: var(--gold-pale); border-color: var(--gold); }
-        .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-        .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; transition: all 0.3s; position: relative; overflow: hidden; }
-        .stat-card::before { content: ''; position: absolute; top: 0; inset-inline-start: 0; width: 3px; height: 100%; background: linear-gradient(180deg, var(--gold), transparent); }
-        .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
-        .stat-num { font-family: 'Cairo', sans-serif; font-size: 42px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 6px; }
-        .stat-label { font-size: 14px; color: var(--text-muted); font-weight: 500; line-height: 1.4; }
+/* Section box: one or two screens */
+main>section,footer.closing{position:relative;padding-top:var(--padt);padding-bottom:var(--padb)}
+@media (min-width:1024px) and (min-height:700px){main>section,footer.closing{height:calc(var(--h,1)*100svh)}}
+@media (max-width:1023px),(max-height:699px){main>section,footer.closing{min-height:calc(var(--h,1)*100svh)}}
+.g2>.wrap{display:grid;grid-template-rows:1fr 1fr;height:100%}
+.g2>.wrap>.row2{padding-top:var(--padt);align-self:start}
+@media (max-width:1023px),(max-height:699px){.g2>.wrap{display:block;height:auto}.g2>.wrap>.row2{padding-top:72px}}
+.h2{font-size:clamp(30px,3.4vw,48px);max-width:22ch}
+.sub{color:var(--muted);font-size:18px;max-width:60ch;margin-top:16px}
+.surface{background:var(--panel2)}
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark .sub{color:var(--on-dark-mu)}
 
-        /* SECTIONS */
-        section { position: relative; }
-        .section-wrap { max-width: 1340px; margin: 0 auto; padding: 0 40px; }
-        .section-pad { padding: 100px 0; }
-        .section-label { font-family: 'DM Mono', monospace; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
-        .section-title { font-family: 'Cairo', sans-serif; font-size: clamp(32px, 3.5vw, 50px); font-weight: 800; color: var(--text-primary); line-height: 1.2; margin-bottom: 20px; }
-        .section-desc { font-size: 18px; line-height: 1.85; color: var(--text-muted); max-width: 660px; }
+/* Hero */
+.hero{padding-top:calc(var(--nav) + 48px)!important;padding-bottom:64px!important}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;height:100%}
+.notice{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--muted);margin-bottom:20px}
+.notice::before{content:"";width:28px;height:2px;background:var(--accent)}
+.hero h1{font-size:clamp(36px,4.6vw,64px);line-height:1.12;max-width:14ch}
+.hl{background:linear-gradient(transparent 70%,var(--accent) 70%, var(--accent) 92%,transparent 92%);padding-inline:2px}
+.hero .lead{color:var(--muted);font-size:19px;max-width:52ch;margin-top:24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.viz{position:relative}
+.viz canvas{display:block;width:100%;aspect-ratio:4/3;height:auto}
+[data-enter]{animation:enter .8s var(--ease) both;animation-delay:calc(var(--d,0)*90ms + 60ms)}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+.viz[data-enter]{animation-name:enterViz;animation-duration:1.1s}
+@keyframes enterViz{from{opacity:0;transform:scale(.96)}}
 
-        /* ABOUT */
-        .about { background: var(--section-alt); }
-        .about-grid { display: grid; grid-template-columns: 500px 1fr; gap: 80px; align-items: start; }
-        .about-philosophy { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 32px; margin-top: 40px; position: relative; }
-        .about-philosophy::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 80px; color: var(--gold); opacity: 0.3; position: absolute; top: -10px; inset-inline-end: 24px; line-height: 1; }
-        .about-philosophy p { font-size: 16px; line-height: 1.9; color: var(--text-secondary); font-style: italic; }
-        .capabilities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .cap-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 22px 20px; transition: all 0.3s; }
-        .cap-card:hover { border-color: var(--gold); box-shadow: 0 4px 24px var(--gold-glow); transform: translateY(-2px); }
-        .cap-icon { font-size: 28px; margin-bottom: 12px; display: block; filter: sepia(1) saturate(3) hue-rotate(5deg) brightness(0.85); }
-        .cap-title { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; line-height: 1.4; }
-        .cap-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+/* About: statement row + numbers, then skills */
+.about-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.stat{padding:28px 24px 0 0;display:grid;gap:8px;align-content:start}
+[dir=rtl] .stat{padding:28px 0 0 24px}
+.stat+.stat{border-inline-start:1px solid var(--line);padding-inline-start:24px}
+.stat .n{font-size:clamp(44px,5vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.stat.key .n{color:var(--accent-ink)}
+.stat span:last-child{color:var(--muted);font-size:16px;line-height:1.45;max-width:24ch}
+.skills{margin-top:48px!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.skill{background:var(--panel);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;align-content:start}
+.skill .ico{grid-row:span 2;width:48px;height:48px;border-radius:14px;background:var(--panel2);display:grid;place-items:center}
+.skill .ico svg{width:24px;height:24px}
+.skill b{font-size:19px}
+.skill small{font-size:16px;color:var(--muted);line-height:1.55}
 
-        /* METHODOLOGY */
-        .methodology { background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%); padding: 80px 0; overflow: hidden; }
-        [data-theme="dark"] .methodology { background: linear-gradient(135deg, #0A0806 0%, #141210 100%); }
-        .method-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; }
-        .method-header { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 60px; }
-        .method-header .section-label { color: var(--gold-light); }
-        .method-header .section-title { color: #FAF8F5; }
-        .method-header .section-desc { color: rgba(250,248,245,0.65); }
-        .method-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
-        .method-step { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 32px 24px; position: relative; transition: background 0.3s; }
-        .method-step:hover { background: rgba(201,168,76,0.08); }
-        .method-step:first-child { border-radius: 12px 0 0 12px; }
-        [dir="rtl"] .method-step:first-child { border-radius: 0 12px 12px 0; }
-        .method-step:last-child { border-radius: 0 12px 12px 0; }
-        [dir="rtl"] .method-step:last-child { border-radius: 12px 0 0 12px; }
-        .step-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 16px; display: block; }
-        .step-icon { font-size: 32px; margin-bottom: 14px; display: block; filter: sepia(1) saturate(3) hue-rotate(5deg) brightness(0.85); }
-        .step-name { font-size: 17px; font-weight: 700; color: #FAF8F5; margin-bottom: 8px; }
-        .step-detail { font-size: 14px; color: rgba(250,248,245,0.55); line-height: 1.6; }
+/* Statement moment: word highlight */
+.statement .wrap{display:grid;align-content:center;height:100%}
+.quote{font-size:clamp(32px,4.4vw,64px);line-height:1.3;font-weight:700;margin:0;max-width:22ch}
+.quote .w{color:hsl(220 20% 100% / .22);transition:color .3s}
+.quote .w.on{color:var(--on-dark)}
+.quote .hang{color:var(--accent)!important;margin-inline-start:-.5em}
+.quote .close{color:var(--accent)!important}
+.by{margin-top:40px;color:var(--on-dark-mu);font-size:16px;display:flex;align-items:center;gap:12px}
+.by::before{content:"";width:40px;height:2px;background:var(--accent)}
 
-        /* PORTFOLIO */
-        .portfolio { background: var(--paper); }
-        .projects-list { display: flex; flex-direction: column; gap: 60px; }
-        .project-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow); }
-        .project-card:hover { box-shadow: var(--shadow-lg); border-color: var(--border-strong); transform: translateY(-4px); }
-        .project-top { display: grid; grid-template-columns: 1fr 1fr; }
-        .project-info { padding: 48px; display: flex; flex-direction: column; }
-        .project-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
-        .project-num { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold); letter-spacing: 0.1em; }
-        .project-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--gold-pale); border: 1px solid var(--border-strong); color: var(--gold); font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 100px; letter-spacing: 0.04em; font-family: 'DM Mono', monospace; }
-        .project-title-ar { font-family: 'Cairo', sans-serif; font-size: 28px; font-weight: 900; color: var(--text-primary); line-height: 1.2; margin-bottom: 12px; }
-        .project-title-en { font-size: 13px; color: var(--text-muted); font-family: 'DM Mono', monospace; letter-spacing: 0.04em; margin-bottom: 40px; }
+/* Experience rows + sectors */
+.jobs{list-style:none;margin:48px 0 0;padding:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:190px minmax(0,1.1fr) minmax(0,1.4fr) 170px;gap:32px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.job .when{font-size:15px;font-weight:600;color:var(--muted)}
+.job.now .when{color:var(--accent-ink)}
+.job .when em{display:inline-block;margin-inline-start:8px;font-style:normal;font-size:13px;font-weight:700;background:var(--accent);color:var(--ink);padding:2px 10px;border-radius:999px}
+.job h3{font-size:20px}
+.job .role{color:var(--muted);font-size:15px;margin-top:4px}
+.job p{font-size:16px;color:var(--muted);line-height:1.65}
+.job .big{text-align:end;font-size:34px;font-weight:700;line-height:1}
+.job .big small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:6px;line-height:1.4}
+.h3{font-size:24px}
+.sectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:32px 0 0;padding:0}
+.sector{background:var(--panel);border-radius:var(--r);padding:40px 20px 32px;display:grid;justify-items:center;gap:20px;text-align:center}
+.sector .ico{width:104px;height:104px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--ink)}
+.sector .ico svg{width:46px;height:46px}
+.sector b{font-size:18px}
 
-        /* ACCORDION */
-        .project-accordion { flex: 1; }
-        .acc-section { border-top: 1px solid var(--border); }
-        .acc-header { width: 100%; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 14px 0; text-align: start; gap: 12px; color: var(--text-primary); font-family: 'Tajawal', sans-serif; }
-        .acc-header-left { display: flex; align-items: center; gap: 10px; }
-        .acc-icon { font-size: 16px; width: 30px; height: 30px; background: var(--gold-pale); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; filter: sepia(1) saturate(3) hue-rotate(5deg) brightness(0.85); }
-        .acc-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
-        .acc-arrow { font-size: 11px; color: var(--text-muted); transition: transform 0.3s; flex-shrink: 0; }
-        .acc-section.open .acc-arrow { transform: rotate(90deg); }
-        .acc-body { display: none; padding-bottom: 16px; }
-        .acc-section.open .acc-body { display: block; }
-        .acc-body p, .acc-body li { font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
-        .acc-body ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-        .acc-body li { display: flex; gap: 10px; align-items: flex-start; }
-        .acc-body li::before { content: '◆'; color: var(--gold); font-size: 8px; margin-top: 6px; flex-shrink: 0; }
-        .insight-item { background: var(--gold-pale); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; font-size: 14px; color: var(--text-secondary); line-height: 1.6; display: flex; gap: 10px; align-items: flex-start; }
-        .insight-item .i-icon { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
-        .kpi-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 4px; }
-        .kpi-pill { background: var(--paper-mid); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; }
-        .kpi-pill strong { display: block; color: var(--gold); font-size: 11px; font-weight: 600; margin-bottom: 2px; }
-        .tools-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tool-chip { background: var(--paper-mid); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; font-size: 12px; color: var(--text-secondary); font-family: 'DM Mono', monospace; font-weight: 500; }
+/* Projects: peek list */
+.peek{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;margin-top:48px;align-items:start}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-height:64px;transition:padding .3s var(--ease),background-color .2s}
+.plist button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:8px}
+.plist .i{font-size:14px;font-weight:600;color:var(--muted)}
+.plist b{font-size:19px;display:block}
+.plist small{font-size:14px;color:var(--muted)}
+.plist .go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);transition:background-color .2s,border-color .2s,transform .3s var(--ease)}
+.plist .go svg{width:18px;height:18px}
+[dir=rtl] .plist .go svg{transform:scaleX(-1)}
+.plist li.on button{padding-inline-start:14px}
+.plist li.on .go{background:var(--accent);border-color:var(--accent)}
+.plist li.on .i{color:var(--accent-ink)}
+.frame{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);aspect-ratio:16/10}
+.frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .shot>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .shot{opacity:0;transition:opacity .4s var(--ease),transform .6s var(--ease);transform:scale(1.02)}
+.frame .shot.on{opacity:1;transform:none}
+.pmeta{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:500}
 
-        /* PROJECT IMAGE */
-        .project-visual { position: relative; background: var(--paper-mid); display: flex; flex-direction: column; min-height: 520px; }
-        .project-img-wrap { flex: 1; position: relative; overflow: hidden; cursor: zoom-in; }
-        .project-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s ease; display: block; }
-        .project-card:hover .project-img-wrap img { transform: scale(1.02); }
-        .zoom-hint { position: absolute; top: 12px; inset-inline-end: 12px; background: rgba(0,0,0,0.5); color: white; font-size: 11px; padding: 4px 10px; border-radius: 20px; font-family: 'DM Mono', monospace; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-        .project-img-wrap:hover .zoom-hint { opacity: 1; }
-        .dashboard-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: repeating-linear-gradient(45deg, transparent, transparent 10px, var(--border) 10px, var(--border) 11px); min-height: 400px; padding: 40px; }
-        .placeholder-icon { font-size: 48px; opacity: 0.4; }
-        .placeholder-text { font-size: 14px; color: var(--text-muted); text-align: center; font-family: 'DM Mono', monospace; }
+/* Closing footer */
+footer.closing .wrap{display:grid;grid-template-rows:1fr auto;height:100%;gap:48px}
+.close-type{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:end}
+.close-type h2{font-size:clamp(40px,6vw,88px);line-height:1.08;max-width:12ch}
+.close-type h2 .hl{background:none;color:var(--accent)}
+.contact{display:grid;gap:12px}
+.cl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;border-radius:var(--r-in);background:var(--dark2);text-decoration:none;color:var(--on-dark);min-height:72px;transition:transform .18s var(--ease),background-color .2s}
+.cl:hover{transform:translateY(-2px);background:#2a2a2a}.cl:active{transform:scale(.99)}
+.cl .ico{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center}
+.cl .ico svg{width:20px;height:20px}
+.cl b{display:block;font-size:14px;color:var(--on-dark-mu);font-weight:500}
+.cl .v{font-size:17px;font-weight:600}
+.cl>svg{width:20px;height:20px;color:var(--on-dark-mu)}
+.copy{min-height:44px;padding:0 16px;border-radius:var(--r-in);border:1.5px solid hsl(220 20% 100% / .25);background:transparent;color:var(--on-dark);font:700 14px var(--ar);cursor:pointer;transition:transform .18s var(--ease),background-color .2s}
+.copy:hover{background:hsl(220 20% 100% / .08);transform:translateY(-2px)}.copy:active{transform:scale(.97)}
+.legal{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid hsl(220 20% 100% / .14);font-size:15px;color:var(--on-dark-mu)}
+.legal nav{display:flex;gap:20px;flex-wrap:wrap}
+.legal a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.legal a:hover{color:var(--on-dark)}
 
-        /* DASHBOARD LINK BAR */
-        .project-link-bar { padding: 16px 24px; background: var(--card-bg); border-top: 1px solid var(--border); display: flex; align-items: center; gap: 16px; }
-        .dashboard-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #1A1714; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; text-decoration: none; transition: all 0.3s; font-family: 'Cairo', sans-serif; box-shadow: 0 4px 12px rgba(201,168,76,0.3); }
-        .dashboard-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.45); }
+/* Dialog */
+dialog{border:0;padding:0;border-radius:var(--r);background:var(--bg);color:var(--ink);width:min(920px,calc(100vw - 24px));max-height:calc(100svh - 24px);box-shadow:0 30px 80px -20px rgb(0 0 0 / .45)}
+dialog::backdrop{background:rgb(0 0 0 / .55);backdrop-filter:blur(4px)}
+.dlg{padding:clamp(20px,3vw,36px);display:grid;gap:20px}
+.dlg-h{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dlg-h h2{font-size:clamp(22px,2.4vw,30px);margin-top:6px}
+.tag{font-size:14px;font-weight:600;color:var(--muted)}
+.x{width:44px;height:44px;border-radius:var(--r-in);border:1.5px solid var(--line);background:var(--panel);cursor:pointer;flex:none;display:grid;place-items:center;transition:transform .18s var(--ease)}
+.x:hover{transform:translateY(-2px)}.x:active{transform:scale(.97)}
+.x svg,.dlg svg:not(.thumb svg){width:18px;height:18px}
+.thumb{aspect-ratio:16/9;border-radius:var(--r-in);overflow:hidden;position:relative;background:var(--panel2)}
+.thumb>*{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.facts div{background:var(--panel);border-radius:var(--r-in);padding:14px 16px;display:grid;gap:4px}
+.facts small{font-size:13px;color:var(--muted)}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.blk{background:var(--panel);border-radius:var(--r-in);padding:18px;display:grid;gap:8px;align-content:start}
+.blk.wide{grid-column:1/-1}
+.blk h3{font-size:16px;display:flex;gap:8px;align-items:center}.blk h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.blk ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:15px}
+.blk p{color:var(--muted);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips .chip{background:var(--panel2)}
 
-        /* LIGHTBOX */
-        .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
-        .lightbox.open { display: flex; }
-        .lightbox img { max-width: 95vw; max-height: 92vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 80px rgba(0,0,0,0.8); }
-        .lightbox-close { position: fixed; top: 20px; inset-inline-end: 24px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-size: 24px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
-        .lightbox-close:hover { background: var(--gold); border-color: var(--gold); color: #1A1714; }
+/* Responsive */
+@media (max-width:1023px){
+  .hero .wrap,.about-top,.peek,.close-type{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:32px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-inline-start:0;padding-inline-start:0}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job{grid-template-columns:minmax(0,1fr) auto;gap:8px 24px}
+  .job .when{grid-column:1/-1}.job p{grid-column:1/-1;grid-row:3}
+  .job .big{grid-column:2;grid-row:2}
+  .sectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:639px){
+  body{font-size:16px}
+  .hero h1{font-size:clamp(32px,9vw,40px)}
+  .hero .lead{font-size:17px}
+  .cta .btn{flex:1 1 100%}
+  .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stat{padding-inline:0!important;border-inline-start:0!important}
+  .stat .n{font-size:40px}
+  .skills{grid-template-columns:minmax(0,1fr);gap:12px}
+  .skill{min-height:0;padding:22px}
+  .sectors{gap:12px}.sector{padding:24px 12px}.sector .ico{width:76px;height:76px}.sector .ico svg{width:34px;height:34px}.sector b{font-size:16px}
+  .blocks{grid-template-columns:minmax(0,1fr)}
+  .cl{grid-template-columns:auto minmax(0,1fr)}.cl .copy{grid-column:1/-1}
+  .legal{flex-direction:column}
+  dialog{width:100vw;max-width:100vw;height:100svh;max-height:100svh;margin:0;border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.quote .w{color:var(--on-dark)}}
+.statement{display:grid;align-items:center}
+.statement .wrap{height:auto}
+@media (max-width:639px){.stats{column-gap:20px}.stat span:last-child{font-size:14px}.peek>div:last-child{display:none}.peek{margin-top:32px}.quote{font-size:34px}}
 
-        /* SCOPE BAR */
-        .scope-bar { border-top: 1px solid var(--border); padding: 20px 48px; display: flex; gap: 32px; flex-wrap: wrap; background: var(--paper-warm); }
-        .scope-item { display: flex; flex-direction: column; gap: 4px; }
-        .scope-key { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
-        .scope-val { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+/* Brand arcs from the identity (banner): soft yellow to peach, eased */
+.hero{overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:0;width:min(46vw,640px);aspect-ratio:1;inset-inline-end:-14vw;bottom:-22vw;border-radius:50%;
+  background:conic-gradient(from 200deg,rgb(255 222 89 / 0),rgb(255 222 89 / .55) 20%,rgb(255 219 168 / .7) 45%,rgb(255 219 168 / 0) 60%);
+  -webkit-mask:radial-gradient(circle,transparent 52%,#000 53%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 52%,#000 53%,#000 70%,transparent 71%)}
+[dir=ltr] .hero::before{inset-inline-end:auto;inset-inline-start:-14vw}
+.dots{display:inline-flex;gap:6px;margin-bottom:24px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--accent)}.dots i:nth-child(2){background:#fdb754}
+.stat.key .n{color:var(--ink);background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 90%,transparent 90%);justify-self:start}
+.job.now .when{color:var(--ink)}
+.plist li.on .i{color:var(--ink)}
+.frame{background:#fff}
 
-        /* CONTACT */
-        .contact { background: var(--contact-bg); padding: 100px 0; position: relative; overflow: hidden; }
-        .contact::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%); }
-        .contact-inner { max-width: 1340px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-        .contact-left .section-label { color: var(--gold-light); }
-        .contact-left .section-title { color: #FAF8F5; }
-        .contact-left .section-desc { color: rgba(250,248,245,0.6); }
-        .contact-cards { display: flex; flex-direction: column; gap: 16px; }
-        .contact-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 20px 24px; display: flex; align-items: center; gap: 20px; text-decoration: none; transition: all 0.3s; }
-        .contact-card:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.3); transform: translateX(-4px); }
-        [dir="ltr"] .contact-card:hover { transform: translateX(4px); }
-        .contact-card-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-        .contact-card-label { font-size: 12px; color: rgba(255,255,255,0.45); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; margin-bottom: 4px; }
-        .contact-card-value { font-size: 15px; color: #FAF8F5; font-weight: 600; }
-
-        /* FOOTER */
-        footer { background: #0A0806; padding: 32px 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
-        footer p { font-size: 13px; color: rgba(255,255,255,0.35); font-family: 'DM Mono', monospace; }
-        footer span { color: var(--gold); }
-
-        /* REVEAL */
-        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
-        .reveal.visible { opacity: 1; transform: none; }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-
-        /* RESPONSIVE */
-        @media (max-width: 1100px) {
-            .hero-inner { grid-template-columns: 1fr; }
-            .hero-stats { max-width: 440px; }
-            .about-grid { grid-template-columns: 1fr; }
-            .method-steps { grid-template-columns: repeat(2, 1fr); }
-            .method-header { grid-template-columns: 1fr; gap: 24px; }
-            .project-top { grid-template-columns: 1fr; }
-            .project-visual { min-height: 360px; }
-            .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-        }
-        @media (max-width: 768px) {
-            .nav-inner { padding: 0 20px; }
-            .nav-links { display: none; }
-            .section-wrap { padding: 0 20px; }
-            .section-pad { padding: 70px 0; }
-            .hero-inner { padding: 60px 20px; }
-            .method-steps { grid-template-columns: 1fr 1fr; }
-            .capabilities-grid { grid-template-columns: 1fr; }
-            .project-info { padding: 28px 24px; }
-            .scope-bar { padding: 16px 24px; }
-            .kpi-row { grid-template-columns: 1fr; }
-            footer { padding: 24px 20px; }
-        }
-        @media (max-width: 480px) {
-            .hero-headline { font-size: 32px; }
-            .method-steps { grid-template-columns: 1fr; }
-            .stat-num { font-size: 34px; }
-        }
-        html[dir="ltr"] .about-philosophy::before { right: auto; left: 24px; }
-        html[dir="ltr"] .stat-card::before { left: 0; right: auto; }
-        html[dir="ltr"] .hero-headline .gold-word::after { background: linear-gradient(90deg, transparent, var(--gold)); }
-
-        /* ─── LIGHTBOX ─── */
-        .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
-        .lightbox.open { display: flex; }
-        .lightbox img { max-width: 95vw; max-height: 92vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 80px rgba(0,0,0,0.8); }
-        .lightbox-close { position: fixed; top: 20px; inset-inline-end: 24px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-size: 24px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
-        .lightbox-close:hover { background: var(--gold); border-color: var(--gold); color: #1A1714; }
-
-        /* ─── DASHBOARD BTN ─── */
-        .dashboard-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #1A1714; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; text-decoration: none; transition: all 0.3s; font-family: 'Cairo', sans-serif; box-shadow: 0 4px 12px rgba(201,168,76,0.3); }
-        .dashboard-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.45); }
-
-        /* ─── ZOOM HINT ─── */
-        .project-img-wrap { cursor: zoom-in; }
-        .zoom-hint { position: absolute; top: 12px; inset-inline-end: 12px; background: rgba(0,0,0,0.5); color: white; font-size: 11px; padding: 4px 10px; border-radius: 20px; font-family: 'DM Mono', monospace; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-        .project-img-wrap:hover .zoom-hint { opacity: 1; }
-    </style>
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h3v1.7c.5-.9 1.8-2 3.8-2 3.6 0 4.2 2.3 4.2 5.4V21h-3v-6.2c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H9z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2 .3 3.4 1.8 4 4.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h5a1 1 0 0 1 1 1v11H14M7.5 7h3M7.5 11h3M7.5 15h3"/></symbol>
+  <symbol id="i-gov" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9 12 4l9 5H3zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></symbol>
+  <symbol id="i-kaaba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 21 7v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/><path d="M3 10.3l9 4 9-4" stroke-width="2.6"/><path d="M14.6 19.9v-3.6l2.6-1.15v3.6"/></symbol>
+  <symbol id="i-consult" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-4.5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M10.6 12.6v-.9a3 3 0 1 1 2.8 0v.9zM11 14.3h2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c-3 2-4 7-1 11s8 4 10 2c-1 4-5 6-9 6a9 9 0 0 1 0-18z"/></symbol>
+  <symbol id="i-pmo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></svg>
+<header class="nav" id="hdr"><div class="wrap">
+  <a class="skip-link" href="#top"><span class="ar">تخطَّ إلى المحتوى</span><span class="en">Skip to content</span></a>
+  <a class="brand" href="#top" aria-label="May Mariki"><svg class="logo" viewBox="340 470 900 525" aria-hidden="true" focusable="false"><path fill="#fff1ba" d="M794.1 589.8L750.1 526.5L752.5 524.5C757.3 520.6 779.7 508.5 793.5 502.4C834.6 484.3 874.7 476.0 920.5 476.1C937.9 476.1 963.2 477.9 964.5 479.2C964.8 479.4 958.8 513.8 951.3 555.6L937.7 631.5L919.6 631.5C892.4 631.6 871.7 636.4 848.9 648.1C843.7 650.8 839.1 653.0 838.8 653.0C838.4 653.0 818.3 624.5 794.1 589.8Z"/><path fill="#ffde59" d="M804.4 695.5C804.4 684.0 804.6 679.4 804.7 685.3C804.9 691.2 804.9 700.7 804.7 706.3C804.6 711.9 804.4 707.0 804.4 695.5ZM1036.8 683.0C1020.9 664.0 989.2 643.9 965.0 637.4C961.4 636.4 958.4 635.5 958.2 635.4C957.8 635.2 985.0 483.7 985.5 483.2C986.1 482.5 1006.3 488.0 1019.5 492.4C1065.1 507.7 1106.3 533.2 1140.5 567.5C1154.7 581.7 1170.6 600.8 1169.3 602.0C1168.2 603.0 1042.9 690.0 1042.7 689.9C1042.6 689.9 1039.9 686.8 1036.8 683.0Z"/><path fill="#ffdba8" d="M1151.5 819.2L1076.5 805.7L1076.4 786.1C1076.3 758.2 1072.5 741.9 1060.5 717.7L1055.1 707.0L1064.8 700.2C1078.2 690.7 1179.2 620.5 1180.7 619.6C1183.9 617.7 1203.8 655.8 1213.4 682.2C1228.0 722.6 1234.5 770.0 1231.0 811.0C1229.4 829.2 1228.9 833.0 1227.6 832.9C1227.0 832.8 1192.8 826.7 1151.5 819.2Z"/><path fill="currentColor" d="M961.8 988.6C952.8 986.2 946.0 979.7 942.4 970.0C940.0 963.7 940.0 951.0 942.4 944.0C947.3 929.3 960.0 908.5 977.0 887.0C1010.8 844.3 1024.3 824.1 1025.6 814.8C1027.4 801.4 1015.1 795.6 997.4 801.6C977.8 808.1 956.2 823.6 930.0 849.9C892.2 888.0 861.8 929.3 839.4 973.2L832.9 986.0L815.4 986.0L797.9 986.0L801.1 980.2C811.8 961.4 828.1 935.6 861.3 885.3C897.9 829.7 904.5 815.5 898.5 805.3C893.2 796.4 879.9 797.0 859.5 807.1C843.2 815.1 832.6 823.3 812.4 843.4C775.4 880.3 735.3 934.6 711.5 980.3L708.5 986.0L690.7 986.0L672.8 986.0L675.1 982.2C676.4 980.2 692.5 954.9 710.9 926.0C769.2 834.5 773.4 827.8 783.1 812.3L792.5 797.0L809.2 797.0L826.0 797.0L817.7 808.8C777.7 864.9 754.7 897.7 754.3 898.8C753.2 901.6 755.3 899.3 766.7 885.2C819.9 819.8 853.2 794.7 888.6 793.2C902.0 792.7 907.6 794.1 914.3 800.1C921.8 806.6 924.4 817.9 921.0 828.5C917.3 840.1 904.2 861.9 885.6 887.4C880.8 893.9 877.2 899.5 877.5 899.8C877.8 900.1 878.1 900.1 878.3 899.9C912.8 850.3 959.5 808.6 994.2 796.4C1003.8 792.9 1020.9 792.0 1029.1 794.3C1042.5 798.2 1050.1 812.4 1047.0 827.6C1043.8 843.2 1035.4 857.1 1002.6 901.4C974.7 939.2 965.7 953.5 962.9 964.3C959.7 977.1 968.0 985.2 981.9 982.9C1014.8 977.6 1064.0 933.9 1121.9 858.5C1128.7 849.7 1134.4 842.4 1134.5 842.2C1134.7 842.0 1135.8 842.3 1136.9 843.0C1139.0 844.1 1138.6 844.7 1129.3 856.8C1053.3 956.1 999.2 998.7 961.8 988.6ZM349.0 863.2C349.0 860.9 349.8 860.1 354.3 858.0C364.0 853.3 367.9 844.1 370.0 820.9C371.2 806.5 371.3 656.2 370.0 642.1C368.3 623.3 364.6 615.7 354.6 610.4C348.0 607.0 346.9 603.3 351.8 601.1C378.9 588.6 395.6 582.0 397.7 582.9L400.0 584.0L400.0 608.1C400.0 621.3 400.3 632.0 400.8 631.8C401.2 631.6 405.0 629.0 409.3 626.0C440.8 603.7 473.4 588.2 498.6 583.5C510.9 581.1 535.2 581.9 546.4 584.9C570.9 591.4 588.9 608.4 596.2 631.8C596.9 634.1 597.8 636.0 598.1 636.0C598.4 636.0 601.8 633.6 605.6 630.6C636.5 606.7 672.8 588.7 700.6 583.5C712.9 581.1 737.1 581.9 748.5 584.9C783.4 594.1 801.1 619.8 804.0 665.5C805.0 680.1 805.3 716.0 804.5 716.0C804.3 716.0 801.4 714.3 798.1 712.2C794.9 710.1 788.3 706.6 783.6 704.5L775.0 700.6L775.0 685.0C775.0 635.8 759.5 608.2 726.5 598.8C714.3 595.4 694.4 595.6 679.6 599.4C656.5 605.3 631.1 618.4 605.5 637.8C602.2 640.3 599.4 642.4 599.3 642.5C599.2 642.5 599.7 646.6 600.5 651.5C601.7 658.7 602.0 674.1 602.0 730.0C602.1 823.1 603.0 837.5 610.0 849.7C612.5 854.0 613.9 855.3 618.9 857.7C624.1 860.1 624.9 860.9 624.9 863.2L625.0 866.0L588.0 866.0L551.0 866.0L551.0 863.1C551.0 860.6 551.6 860.0 554.5 859.0C562.5 856.4 567.5 849.2 570.6 835.9C572.2 829.3 572.4 820.4 572.7 751.5C573.0 699.1 572.8 671.5 572.0 665.0C567.7 628.2 551.7 606.0 524.3 598.9C491.7 590.6 455.5 601.3 410.7 632.8L399.9 640.4L400.3 732.9C400.7 834.1 400.8 835.8 406.6 847.8C409.4 853.5 415.0 858.4 420.1 859.5C422.5 860.0 423.0 860.7 423.0 863.1L423.0 866.0L386.0 866.0L349.0 866.0L349.0 863.2Z"/></svg><span class="ar">مي مريكي</span><span class="en">May Mariki</span></a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="#about"><span class="ar">النبذة</span><span class="en">About</span></a>
+    <a href="#experience"><span class="ar">الخبرات</span><span class="en">Experience</span></a>
+    <a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a>
+    <a href="#contact"><span class="ar">التواصل</span><span class="en">Contact</span></a>
+  </nav>
+  <div class="tools">
+    <button class="btn sm ghost" id="lang" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
+    <a class="btn sm pri hide-m" href="#contact"><span class="ar">تواصل معي</span><span class="en">Get in Touch</span></a>
+    <button class="btn sm ghost menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</div></header>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-    <img id="lightboxImg" src="" alt="">
-</div>
-
-<!-- NAV -->
-<nav id="mainNav">
-    <div class="nav-inner">
-        <a href="#" class="logo">
-            <div class="logo-mark">م</div>
-            <div class="logo-text">
-                <span class="ar">مي مريكي</span>
-                <span class="en">May Mariki</span>
-            </div>
-        </a>
-        <ul class="nav-links">
-            <li><a href="#about"><span class="ar">النبذة</span><span class="en">About</span></a></li>
-            <li><a href="#methodology"><span class="ar">المنهجية</span><span class="en">Methodology</span></a></li>
-            <li><a href="#portfolio"><span class="ar">المشاريع</span><span class="en">Projects</span></a></li>
-            <li><a href="#contact"><span class="ar">التواصل</span><span class="en">Contact</span></a></li>
-        </ul>
-        <div class="nav-controls">
-            <button class="nav-btn" onclick="toggleLang()"><span class="ar">EN</span><span class="en">AR</span></button>
-            <button class="nav-btn" onclick="toggleTheme()"><span id="themeIcon">☾</span></button>
-        </div>
+<main id="top" tabindex="-1">
+  <section class="hero" style="--h:1"><div class="wrap">
+    <div>
+      <span class="dots" aria-hidden="true" data-enter style="--d:0"><i></i><i></i><i></i></span>
+      <p class="notice" data-enter style="--d:0"><span class="ar">محللة بيانات · مكة المكرمة، المملكة العربية السعودية</span><span class="en">Data Analyst · Makkah, Saudi Arabia</span></p>
+      <h1 data-enter style="--d:1"><span class="ar">تحويل البيانات إلى <span class="hl">قرارات</span> وأثر ملموس</span><span class="en">Turning Data into <span class="hl">Decisions</span> and Measurable Impact</span></h1>
+      <p class="lead" data-enter style="--d:2"><span class="ar">محللة بيانات متخصصة في تحليل البيانات ونمذجتها وبناء لوحات القيادة التنفيذية، أقدّم رؤى تقود إلى اتخاذ القرار، وتُحدث تغييراً في طريقة العمل، وتصنع أثراً ملموساً.</span><span class="en">Data analyst specializing in data analysis, data modeling, and executive dashboards, delivering insights that drive decisions, change how teams work, and create measurable impact.</span></p>
+      <div class="cta" data-enter style="--d:3">
+        <a class="btn acc" href="#projects"><svg><use href="#i-chart"/></svg><span class="ar">استعراض المشاريع</span><span class="en">View Projects</span></a>
+        <a class="btn" href="#contact"><span class="ar">تواصل معي</span><span class="en">Get in Touch</span></a>
+      </div>
     </div>
-</nav>
+    <div class="viz" data-enter style="--d:2"><canvas id="anim" role="img" aria-label="رسم متحرك: بيانات تنتقل من كرة أرضية مركزها مكة إلى خادم بيانات، ثم تُصنَّف في ثلاث فئات"></canvas></div>
+  </div></section>
 
-<!-- HERO -->
-<section class="hero" id="home">
-    <div class="hero-grid-lines"></div>
-    <div class="hero-inner">
-        <div class="hero-text">
-            <div class="hero-eyebrow reveal">
-                <span class="ar">محللة بيانات، المملكة العربية السعودية</span>
-                <span class="en">Data Analyst, Saudi Arabia</span>
-            </div>
-            <h1 class="hero-headline reveal reveal-delay-1">
-                <span class="ar">تحليل البيانات<br><span class="gold-word">التنفيذي</span><br>وصناعة القرار</span>
-                <span class="en">Executive<br><span class="gold-word">Data Analytics</span><br>& Decision Intelligence</span>
-            </h1>
-            <p class="hero-sub reveal reveal-delay-2">
-                <span class="ar">محللة بيانات بخبرة في تصميم لوحات قيادية تنفيذية، بناء نماذج بيانات فعالة، وتحويل البيانات التشغيلية إلى أنظمة دعم قرار قابلة للتنفيذ ومرتبطة بالأهداف الاستراتيجية.</span>
-                <span class="en">Data analyst specializing in executive dashboard design, effective data modeling, and transforming operational data into actionable decision-support systems aligned with strategic objectives.</span>
-            </p>
-            <div class="hero-cta reveal reveal-delay-3">
-                <a href="#portfolio" class="btn btn-primary"><span>📊</span><span class="ar">استعراض المشاريع</span><span class="en">View Projects</span></a>
-                <a href="#contact" class="btn btn-secondary"><span>📞</span><span class="ar">تواصل معي</span><span class="en">Get in Touch</span></a>
-            </div>
-        </div>
-        <div class="hero-stats reveal reveal-delay-4">
-            <div class="stat-card"><div class="stat-num">+2</div><div class="stat-label ar">سنوات خبرة تحليلية</div><div class="stat-label en">Years Analytical Experience</div></div>
-            <div class="stat-card"><div class="stat-num">+15</div><div class="stat-label ar">مؤشر أداء تنفيذي مُصمَّم</div><div class="stat-label en">Executive KPIs Designed</div></div>
-            <div class="stat-card"><div class="stat-num">5</div><div class="stat-label ar">نماذج بيانات</div><div class="stat-label en">Executive Data Models</div></div>
-            <div class="stat-card"><div class="stat-num">+200K</div><div class="stat-label ar">سجل بيانات تمت معالجته</div><div class="stat-label en">Data Records Processed</div></div>
-        </div>
+  <section id="about" style="--h:1"><div class="wrap">
+    <div>
+      <div class="about-top">
+        <h2 class="h2"><span class="ar">محللة بيانات تبني قراراً مؤثراً</span><span class="en">Data Analyst Building Impactful Decisions</span></h2>
+        <p class="sub"><span class="ar">أحلّل البيانات وأنمذجها، وأحوّلها إلى تقارير ولوحات معلومات تعتمد عليها الإدارة العليا في قراراتها.</span><span class="en">I analyze and model data, turning it into reports and dashboards that senior leadership relies on to make decisions.</span></p>
+      </div>
+      <div class="stats" id="stats"></div>
     </div>
-</section>
+    <ul class="skills" id="skills"></ul>
+  </div></section>
 
-<!-- ABOUT -->
-<section class="about section-pad" id="about">
-    <div class="section-wrap">
-        <div class="about-grid">
-            <div class="about-left reveal">
-                <span class="section-label ar">نبذة عني</span>
-                <span class="section-label en">About Me</span>
-                <h2 class="section-title"><span class="ar">محللة بيانات<br>موجّهة بالأثر</span><span class="en">Impact-Driven<br>Data Analyst</span></h2>
-                <p class="section-desc">
-                    <span class="ar">أمتلك خبرة في تصميم وبناء لوحات معلومات تفاعلية تدعم الإدارة العليا، وتُعزز كفاءة العمليات، وتُمكّن من مراقبة الأداء عبر مؤشرات دقيقة قابلة للقياس. أركز على تبسيط البيانات المعقدة وصياغتها بصريًا بطريقة تسهّل الفهم السريع واتخاذ القرار المبني على الأدلة.</span>
-                    <span class="en">I specialize in designing interactive dashboards that support executive decision-making, enhance operational efficiency, and enable performance monitoring through precise measurable KPIs. I focus on simplifying complex data and presenting it visually for rapid comprehension and evidence-based decisions.</span>
-                </p>
-                <div class="about-philosophy">
-                    <p class="ar">لا أبني لوحات معلومات لعرض الأرقام فقط — بل أُصمّم أنظمة دعم قرار تربط المؤشرات بالأهداف التشغيلية والاستراتيجية لضمان وضوح التأثير واتجاه الأداء.</p>
-                    <p class="en">I don't just build dashboards to display numbers — I design decision-support systems that connect KPIs to operational and strategic goals, ensuring clarity of impact and performance direction.</p>
-                </div>
-            </div>
-            <div class="capabilities-grid reveal reveal-delay-2">
-                <div class="cap-card"><span class="cap-icon">🎯</span><div class="cap-title ar">تصميم أطر مؤشرات الأداء</div><div class="cap-title en">KPI Framework Design</div><div class="cap-desc ar">ربط المؤشرات بالأهداف الاستراتيجية المؤسسية</div><div class="cap-desc en">Linking indicators to institutional strategic goals</div></div>
-                <div class="cap-card"><span class="cap-icon">🗄️</span><div class="cap-title ar">نمذجة البيانات Star Schema</div><div class="cap-title en">Star Schema Data Modeling</div><div class="cap-desc ar">بناء نماذج بيانات لدعم التحليل المتقدم</div><div class="cap-desc en">Building data models for advanced analytics</div></div>
-                <div class="cap-card"><span class="cap-icon">📊</span><div class="cap-title ar">لوحات تنفيذية للإدارة العليا</div><div class="cap-title en">Executive Dashboard Design</div><div class="cap-desc ar">تطوير لوحات موجّهة لصناع القرار</div><div class="cap-desc en">Dashboards tailored for senior management</div></div>
-                <div class="cap-card"><span class="cap-icon">💡</span><div class="cap-title ar">رؤى لدعم النمو والربحية</div><div class="cap-title en">Growth & Profitability Insights</div><div class="cap-desc ar">استخراج رؤى تدعم قرارات النمو</div><div class="cap-desc en">Insights that drive growth decisions</div></div>
-                <div class="cap-card"><span class="cap-icon">🔍</span><div class="cap-title ar">تحليل الاتجاهات الزمنية</div><div class="cap-title en">Time-Series Trend Analysis</div><div class="cap-desc ar">استخراج الأنماط الموسمية والدورية</div><div class="cap-desc en">Extracting seasonal and cyclical patterns</div></div>
-                <div class="cap-card"><span class="cap-icon">🤝</span><div class="cap-title ar">سرد بصري موجّه لأصحاب المصلحة</div><div class="cap-title en">Stakeholder Data Storytelling</div><div class="cap-desc ar">ربط النتائج بالأهداف المؤسسية</div><div class="cap-desc en">Connecting findings to business objectives</div></div>
-            </div>
-        </div>
+  <section class="dark statement" style="--h:1" data-moment="word-highlight"><div class="wrap">
+    <blockquote class="quote" id="quote"><span class="ar"><span class="hang">«</span><span class="w">لا</span> <span class="w">أقدّم</span> <span class="w">أرقاماً</span> <span class="w">فقط،</span> <span class="w">بل</span> <span class="w">رؤى</span> <span class="w">تقود</span> <span class="w">إلى</span> <span class="w">قرار،</span> <span class="w">وتغيّر</span> <span class="w">طريقة</span> <span class="w">العمل،</span> <span class="w">وتصنع</span> <span class="w">أثراً</span> <span class="w">يمكن</span> <span class="w">قياسه</span><span class="close">»</span></span><span class="en"><span class="hang">“</span><span class="w">I</span> <span class="w">don't</span> <span class="w">just</span> <span class="w">deliver</span> <span class="w">numbers.</span> <span class="w">I</span> <span class="w">deliver</span> <span class="w">insights</span> <span class="w">that</span> <span class="w">lead</span> <span class="w">to</span> <span class="w">decisions,</span> <span class="w">change</span> <span class="w">how</span> <span class="w">work</span> <span class="w">gets</span> <span class="w">done,</span> <span class="w">and</span> <span class="w">create</span> <span class="w">impact</span> <span class="w">you</span> <span class="w">can</span> <span class="w">measure.</span><span class="close">”</span></span></blockquote>
+    <p class="by"><span class="ar">مي مريكي، محللة بيانات</span><span class="en">May Mariki, Data Analyst</span></p>
+  </div></section>
+
+  <section id="experience" style="--h:1"><div class="wrap">
+    <h2 class="h2"><span class="ar">الخبرات العملية</span><span class="en">Professional Experience</span></h2>
+    <ol class="jobs" id="jobs"></ol>
+  </div></section>
+
+  <section class="surface" id="projects" style="--h:1"><div class="wrap">
+    <h2 class="h2"><span class="ar">المشاريع التحليلية</span><span class="en">Portfolio Projects</span></h2>
+    <p class="sub"><span class="ar">دراسات حالة تطبيقية على بيانات مفتوحة. اختر مشروعاً لعرض السياق والمؤشرات والرؤى.</span><span class="en">Applied case studies on open data. Pick a project to see its context, KPIs and insights.</span></p>
+    <div class="peek" data-moment="peek-list">
+      <ol class="plist" id="plist"></ol>
+      <div><div class="frame" id="frame"></div><div class="pmeta" id="pmeta"></div></div>
     </div>
-</section>
+  </div></section>
+</main>
 
-<!-- METHODOLOGY -->
-<section class="methodology" id="methodology">
-    <div class="method-inner">
-        <div class="method-header reveal">
-            <div>
-                <span class="section-label ar">كيف أعمل</span><span class="section-label en">How I Work</span>
-                <h2 class="section-title"><span class="ar">منهجية التحليل التي أعمل بها</span><span class="en">My Analytical Methodology</span></h2>
-            </div>
-            <p class="section-desc"><span class="ar">نهج منظّم يضمن ربط كل تحليل بقرار أعمال حقيقي قابل للتنفيذ</span><span class="en">A structured approach ensuring every analysis connects to a real, actionable business decision</span></p>
-        </div>
-        <div class="method-steps reveal reveal-delay-1">
-            <div class="method-step"><span class="step-num">01</span><span class="step-icon">🏢</span><div class="step-name ar">فهم السياق</div><div class="step-name en">Business Context</div><div class="step-detail ar">تحديد المشكلة التجارية والأهداف قبل لمس البيانات</div><div class="step-detail en">Define business problem and objectives before touching data</div></div>
-            <div class="method-step"><span class="step-num">02</span><span class="step-icon">🧹</span><div class="step-name ar">تنظيف ونمذجة</div><div class="step-name en">Clean & Model</div><div class="step-detail ar">معالجة البيانات وبناء نموذج Star Schema قابل للتوسع</div><div class="step-detail en">Process data and build scalable Star Schema model</div></div>
-            <div class="method-step"><span class="step-num">03</span><span class="step-icon">📐</span><div class="step-name ar">إطار مؤشرات الاداء</div><div class="step-name en">KPI Framework</div><div class="step-detail ar">تصميم مؤشرات DAX مرتبطة بالأهداف الاستراتيجية</div><div class="step-detail en">Design DAX measures aligned with strategic goals</div></div>
-            <div class="method-step"><span class="step-num">04</span><span class="step-icon">🎯</span><div class="step-name ar">قرارات قابلة للتنفيذ</div><div class="step-name en">Actionable Decisions</div><div class="step-detail ar">تحويل الرؤى إلى توصيات محددة وقابلة للتطبيق</div><div class="step-detail en">Translate insights into specific, applicable recommendations</div></div>
-        </div>
+<footer class="closing dark" id="contact" style="--h:1"><div class="wrap">
+  <div class="close-type">
+    <div>
+      <h2><span class="ar">لنصنع <span class="hl">أثراً</span> بالبيانات معاً</span><span class="en">Let's create <span class="hl">impact</span> with data</span></h2>
+      <p class="sub"><span class="ar">أرحب بفرص العمل والتعاون في تحليل البيانات ونمذجتها، ولوحات القيادة التنفيذية، ودعم اتخاذ القرار.</span><span class="en">Open to roles and collaboration in data analysis and modeling, executive dashboards, and decision support.</span></p>
     </div>
-</section>
+    <div class="contact"><a class="cl" href="mailto:maymariki.2@gmail.com"><span class="ico"><svg><use href="#i-mail"/></svg></span><span><b><span class="ar">البريد الإلكتروني</span><span class="en">Email</span></b><span class="v" dir="ltr">maymariki.2@gmail.com</span></span><button class="copy" type="button" data-c="maymariki.2@gmail.com"><span class="ar">نسخ</span><span class="en">Copy</span></button></a>
+      <a class="cl" href="tel:+966509438812"><span class="ico"><svg><use href="#i-phone"/></svg></span><span><b><span class="ar">الهاتف</span><span class="en">Phone</span></b><span class="v n" dir="ltr">+966 509 438 812</span></span><button class="copy" type="button" data-c="+966509438812"><span class="ar">نسخ</span><span class="en">Copy</span></button></a>
+      <a class="cl" href="https://www.linkedin.com/in/may-mariki-612310221" target="_blank" rel="noopener noreferrer"><span class="ico"><svg><use href="#i-in"/></svg></span><span><b>LinkedIn</b><span class="v">May Mariki</span></span><svg width="20" height="20"><use href="#i-ext"/></svg></a></div>
+  </div>
+  <div class="legal">
+    <span>© 2026 <span class="ar">مي مريكي · محللة بيانات</span><span class="en">May Mariki · Data Analyst</span></span>
+    <nav aria-label="Footer"><a href="#about"><span class="ar">النبذة</span><span class="en">About</span></a><a href="#experience"><span class="ar">الخبرات</span><span class="en">Experience</span></a><a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a><a href="#top"><span class="ar">إلى الأعلى</span><span class="en">Back to top</span></a></nav>
+  </div>
+</div></footer>
 
-<!-- PORTFOLIO -->
-<section class="portfolio section-pad" id="portfolio">
-    <div class="section-wrap">
-        <div class="section-header" style="margin-bottom:60px;">
-            <span class="section-label ar reveal">دراسات الحالة التحليلية</span>
-            <span class="section-label en reveal">Analytical Case Studies</span>
-            <h2 class="section-title reveal reveal-delay-1"><span class="ar">المشاريع التحليلية</span><span class="en">Portfolio Projects</span></h2>
-        </div>
-        <div class="projects-list">
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg" id="dbody"></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const t=(a,e)=>`<span class="ar">${a}</span><span class="en">${e}</span>`;
+const ic=id=>`<svg><use href="#i-${id}"/></svg>`;
+const kpis=[
+  ['trend','+3','سنوات خبرة في تحليل البيانات','Years of Data Analytics Experience'],
+  ['layers','+40','مشروع تحليل بيانات وذكاء أعمال','Analytics & BI Projects Delivered'],
+  ['chart','97%','إنجاز مشروع متعثر خلال أقل من 3 أشهر (من 10%)','Stalled Project Completion in Under 3 Months (from 10%)',1],
+  ['repeat','80%','نسبة عودة العملاء','Client Return Rate'],
+];
 
-            <!-- PROJECT 1 -->
-            <div class="project-card reveal">
-                <div class="project-top">
-                    <div class="project-info">
-                        <div class="project-meta"><span class="project-num">PROJECT / 01</span><span class="project-badge">⚡ Power BI</span></div>
-                        <h3 class="project-title-ar ar">لوحة تحكم مبيعات التجارة الإلكترونية</h3>
-                        <h3 class="project-title-ar en">E-Commerce Sales Dashboard</h3>
-                        <p class="project-title-en">ECOMMERCE SALES PERFORMANCE ANALYSIS</p>
-                        <div class="project-accordion">
-                            <div class="acc-section open">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🏢</div><span class="acc-title ar">السياق التجاري</span><span class="acc-title en">Business Context</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><p class="ar">شركة تجارة إلكترونية متعددة الفئات تسعى لفهم أداء المبيعات والربحية عبر الأرباع السنوية، وتحليل سلوك العملاء وقنوات الدفع لتحديد فرص النمو وتحسين الهوامش الربحية.</p><p class="en">A multi-category e-commerce company seeking to understand sales and profitability performance across quarters, analyze customer behavior and payment channels to identify growth opportunities and improve profit margins.</p></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">❗</div><span class="acc-title ar">المشكلة والهدف</span><span class="acc-title en">Problem & Objective</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><ul><li><span class="ar">تفاوت في الربحية بين الفئات دون رؤية واضحة</span><span class="en">Profitability variation across categories without clear visibility</span></li><li><span class="ar">غياب رؤية شهرية واضحة لاتجاهات الربح</span><span class="en">Lack of clear monthly view of profit trends</span></li><li><span class="ar">عدم تحديد الفئات والعملاء الأعلى قيمة</span><span class="en">Top-value categories and customers not identified</span></li><li><span class="ar">غموض تأثير طرق الدفع على حجم المبيعات</span><span class="en">Unclear impact of payment methods on sales volume</span></li></ul></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">📐</div><span class="acc-title ar">إطار المؤشرات KPI</span><span class="acc-title en">KPI Framework</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="kpi-row"><div class="kpi-pill"><strong>DAX</strong>Total Profit</div><div class="kpi-pill"><strong>DAX</strong>AOV (Avg Order Value)</div><div class="kpi-pill"><strong>DAX</strong>Monthly Profit Trend</div><div class="kpi-pill"><strong>DAX</strong>Profit by Category</div></div></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">💡</div><span class="acc-title ar">الرؤى الرئيسية</span><span class="acc-title en">Key Insights</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body">
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">فئة Clothing تمثل 63% من الكمية لكنها ليست الأعلى ربحية</span><span class="en">Clothing category represents 63% of quantity but isn't the most profitable</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">فئة Printers حققت أعلى ربح رغم حجم مبيعات أقل</span><span class="en">Printers category achieved highest profit despite lower sales volume</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">طريقة الدفع COD تمثل 44% مما يعكس اعتماداً مرتفعاً على الدفع عند الاستلام</span><span class="en">COD represents 44% reflecting high dependence on cash-on-delivery</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">انخفاض في الربحية خلال يونيو-يوليو يشير إلى موسمية سلبية</span><span class="en">Profitability dip in June-July indicates negative seasonality</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">3 عملاء فقط يمثلون نسبة كبيرة من الإيرادات (Concentration Risk)</span><span class="en">3 customers represent a large share of revenue (Concentration Risk)</span></div>
-                                </div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🚀</div><span class="acc-title ar">الأثر التجاري</span><span class="acc-title en">Business Impact</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><ul><li><span class="ar">إعادة توجيه الحملات نحو الفئات الأعلى هامشاً</span><span class="en">Redirect campaigns toward highest-margin categories</span></li><li><span class="ar">تحسين استراتيجيات الدفع وتقليل الاعتماد على COD</span><span class="en">Improve payment strategies and reduce COD dependence</span></li><li><span class="ar">التخطيط للمواسم منخفضة الأداء</span><span class="en">Plan for low-performance seasons</span></li><li><span class="ar">تصميم برامج ولاء للعملاء الأعلى قيمة</span><span class="en">Design loyalty programs for highest-value customers</span></li></ul></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🔧</div><span class="acc-title ar">الأدوات والتقنيات</span><span class="acc-title en">Tools & Tech Stack</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="tools-chips"><span class="tool-chip">Power BI</span><span class="tool-chip">DAX</span><span class="tool-chip">Star Schema</span><span class="tool-chip">KPI Design</span><span class="tool-chip">Trend Analysis</span><span class="tool-chip">Customer Segmentation</span></div></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-img-wrap" onclick="openLightbox('project1-ecommerce.png')">
-                            <img src="project1-ecommerce.png" alt="E-Commerce Sales Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="dashboard-placeholder" style="display:none;"><span class="placeholder-icon">📊</span><span class="placeholder-text">project1-ecommerce.png</span></div>
-                            <div class="zoom-hint">🔍 اضغط للتكبير</div>
-                        </div>
-                        <div class="project-link-bar">
-                            <a href="https://app.powerbi.com/groups/me/reports/f676de54-8d32-43c7-8ba1-7b7b96761956?ctid=96d258df-1d6e-44ef-9fc7-229389309223&pbi_source=linkShare" target="_blank" rel="noopener" class="dashboard-btn">
-                                <span>📊</span><span class="ar">عرض الداشبورد</span><span class="en">View Dashboard</span> ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="scope-bar">
-                    <div class="scope-item"><span class="scope-key ar">فترة البيانات</span><span class="scope-key en">Data Period</span><span class="scope-val ar">سنة كاملة</span><span class="scope-val en">Full Year</span></div>
-                    <div class="scope-item"><span class="scope-key ar">المتغيرات الرئيسية</span><span class="scope-key en">Key Variables</span><span class="scope-val">Category · State · Customer · Payment Mode · Profit</span></div>
-                    <div class="scope-item"><span class="scope-key ar">مجال التحليل</span><span class="scope-key en">Analysis Domain</span><span class="scope-val ar">مبيعات / ربحية / سلوك عملاء</span><span class="scope-val en">Sales / Profitability / Customer Behavior</span></div>
-                </div>
-            </div>
+/* Gantt: months since Aug 2023, to Dec 2026 */
+const m=(y,mo)=>(y-2023)*12+mo-8, END=m(2026,12)+1;
+const jobs=[
+  {ar:'أمانة العاصمة المقدسة',en:'Holy Capital Municipality',rar:'محللة بيانات',ren:'Data Analyst',s:m(2026,2),e:END,d:'Feb 2026 – Present',dar:'2026 – الآن',now:1,
+   sub:t('الإدارة العامة للتعديات','General Department of Encroachments'),b:[['رفعت إنجاز مشروع متعثر من 10% إلى 97% خلال أقل من 3 أشهر، وأتولّى التقارير المرفوعة للإدارة والإشراف على العمليات الميدانية.','Raised a stalled project from 10% to 97% completion in under 3 months; own leadership reporting and supervise field operations.']]},
+  {ar:'شركة مشارق لخدمات الحجاج',en:'Mashariq for Pilgrim Services',rar:'أخصائية استشارات',ren:'Consulting Specialist',s:m(2026,4),e:m(2026,7)+1,d:'Apr 2026 – Jul 2026',dar:'أبريل – يوليو 2026',mid:1,
+   sub:t('مكتب إدارة المشاريع','PMO'),b:[['أعددت تقارير أداء مكثفة رُفعت لوزارة الحج والعمرة، ولوحات مؤشرات للإدارة العليا لعمليات خدمت 167,843 حاجاً.','Produced high-volume performance reports for the Ministry of Hajj and Umrah and KPI dashboards for operations serving 167,843 pilgrims.']]},
+  {ar:'شركة كدانة للتنمية والتطوير',en:'KIDANA Development Company',rar:'محللة بيانات',ren:'Data Analyst',s:m(2025,4),e:m(2025,6)+1,d:'Apr 2025 – Jun 2025',dar:'أبريل – يونيو 2025',
+   sub:t('إدارة الأصول والتأجير','Asset Management & Leasing'),b:[['أعدت تصميم آلية عمل الإدارة خلال 3 أشهر، وبنيت أكثر من 6 لوحات وتقارير تنفيذية للرئيس التنفيذي لمتابعة حالة أكثر من 550 أصلاً وتحسين العائد على الاستثمار (ROI)، ورفعت الكفاءة التشغيلية 90%.',"Redesigned the department's operating mechanism in 3 months, built 6+ executive dashboards and reports for the CEO tracking the status and ROI of 550+ assets, and improved efficiency by 90%."]]},
+  {ar:'عمل حر',en:'Freelance',rar:'محللة بيانات',ren:'Data Analyst',s:0,e:m(2026,1)+1,d:'Aug 2023 – Jan 2026',dar:'أغسطس 2023 – يناير 2026',soft:1,
+   sub:null,b:[['نفّذت أكثر من 40 مشروع تحليل بيانات وذكاء أعمال لعملاء في قطاعات متعددة، بنسبة عودة عملاء 80%.','Delivered 40+ analytics and BI projects across sectors with an 80% client return rate.']]}
+];
+const kpi=[['97%','نسبة الإنجاز (من 10%)','Completion (from 10%)'],['167,843','حاجاً خدمتهم العمليات','Pilgrims served'],['+550','أصلاً تحت المتابعة','Assets tracked'],['+40','مشروع تحليل وذكاء أعمال','Analytics & BI projects']];
 
-            <!-- PROJECT 2 -->
-            <div class="project-card reveal">
-                <div class="project-top">
-                    <div class="project-info">
-                        <div class="project-meta"><span class="project-num">PROJECT / 02</span><span class="project-badge">📈 Power BI</span></div>
-                        <h3 class="project-title-ar ar">مؤشرات أداء مبيعات الدورات 2024</h3>
-                        <h3 class="project-title-ar en">Course Sales Performance Dashboard 2024</h3>
-                        <p class="project-title-en">COURSE SALES KPI ANALYSIS</p>
-                        <div class="project-accordion">
-                            <div class="acc-section open">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🏢</div><span class="acc-title ar">السياق التجاري</span><span class="acc-title en">Business Context</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><p class="ar">منصة تعليمية تسعى لتحليل أداء مبيعات دوراتها خلال عام 2024، وفهم مساهمة كل نوع دورة في الإيرادات الإجمالية لدعم قرارات التوسع والتسعير.</p><p class="en">An educational platform seeking to analyze its course sales performance throughout 2024 and understand each course type's contribution to total revenue to support expansion and pricing decisions.</p></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">❗</div><span class="acc-title ar">المشكلة والهدف</span><span class="acc-title en">Problem & Objective</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><ul><li><span class="ar">غياب رؤية واضحة للأداء الربعي ومقارنة النمو</span><span class="en">Lack of clear quarterly performance and growth comparison</span></li><li><span class="ar">عدم تحديد الدورات الأعلى مبيعاً لدعم قرارات التوسع</span><span class="en">Top-selling courses not identified to support expansion</span></li><li><span class="ar">غياب مؤشر شهري لقياس نمو واستقرار الإيرادات</span><span class="en">No monthly indicator to measure revenue growth and stability</span></li></ul></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">📐</div><span class="acc-title ar">إطار المؤشرات</span><span class="acc-title en">KPI Framework</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="kpi-row"><div class="kpi-pill"><strong>KPI</strong><span class="ar">إجمالي الإيرادات</span><span class="en">Total Revenue</span></div><div class="kpi-pill"><strong>KPI</strong><span class="ar">متوسط الإيراد</span><span class="en">Avg Revenue</span></div><div class="kpi-pill"><strong>KPI</strong><span class="ar">عدد الدورات المباعة</span><span class="en">Courses Sold</span></div><div class="kpi-pill"><strong>KPI</strong><span class="ar">نمو ربعي</span><span class="en">QoQ Growth</span></div></div></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">💡</div><span class="acc-title ar">الرؤى الرئيسية</span><span class="acc-title en">Key Insights</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body">
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">تحديد الدورات الأعلى طلباً للتوسع والتسعير الاستراتيجي</span><span class="en">Identified highest-demand courses for strategic expansion and pricing</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">تحليل مساهمة كل نوع دورة في إجمالي الإيرادات</span><span class="en">Analyzed each course type's contribution to total revenue</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">قياس استقرار الإيرادات عبر المؤشر الشهري</span><span class="en">Measured revenue stability through monthly indicators</span></div>
-                                </div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🔧</div><span class="acc-title ar">الأدوات</span><span class="acc-title en">Tools</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="tools-chips"><span class="tool-chip">Power BI</span><span class="tool-chip">KPI Design</span><span class="tool-chip">Trend Analysis</span><span class="tool-chip">Revenue Analytics</span></div></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-img-wrap" onclick="openLightbox('project2-courses.png')">
-                            <img src="project2-courses.png" alt="Course Sales Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="dashboard-placeholder" style="display:none;"><span class="placeholder-icon">📈</span><span class="placeholder-text">project2-courses.png</span></div>
-                            <div class="zoom-hint">🔍 اضغط للتكبير</div>
-                        </div>
-                        <div class="project-link-bar">
-                            <a href="https://app.powerbi.com/groups/me/reports/7d117a06-6bbb-40a2-82d4-164f0d92910d?ctid=96d258df-1d6e-44ef-9fc7-229389309223&pbi_source=linkShare" target="_blank" rel="noopener" class="dashboard-btn">
-                                <span>📊</span><span class="ar">عرض الداشبورد</span><span class="en">View Dashboard</span> ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="scope-bar">
-                    <div class="scope-item"><span class="scope-key ar">فترة البيانات</span><span class="scope-key en">Period</span><span class="scope-val">2024 (Q1–Q4)</span></div>
-                    <div class="scope-item"><span class="scope-key ar">المتغيرات</span><span class="scope-key en">Variables</span><span class="scope-val">Course Type · Revenue · Payment · Quarters</span></div>
-                    <div class="scope-item"><span class="scope-key ar">المجال</span><span class="scope-key en">Domain</span><span class="scope-val ar">تعليم / إيرادات</span><span class="scope-val en">Education / Revenue</span></div>
-                </div>
-            </div>
+/* Sectors */
+const sect=[['consult','الاستشارات','Consulting','مكاتب إدارة المشاريع، ومتابعة المبادرات، وتقارير الأداء للإدارة العليا','Project management offices, initiative tracking, and performance reporting for leadership'],['building','العقار وإدارة الأصول','Real Estate & Asset Management','تحليل أداء الأصول والتأجير، ودعم قرارات الاستثمار','Asset and leasing performance analysis supporting investment decisions'],['gov','البلديات والقطاع الحكومي','Municipal & Government','متابعة المشاريع الميدانية، والتحقق من العقارات، والتقارير للإدارة','Field project tracking, property verification, and leadership reporting'],['kaaba','الحج والعمرة','Hajj & Umrah','متابعة جاهزية العمليات وتجربة الحاج، وتقارير مرفوعة لوزارة الحج والعمرة','Operational readiness and pilgrim experience, with reports to the Ministry of Hajj and Umrah']];
+/* Sectors marquee: two identical tracks scroll endlessly; the copy is hidden from screen readers */
 
-            <!-- PROJECT 3 -->
-            <div class="project-card reveal">
-                <div class="project-top">
-                    <div class="project-info">
-                        <div class="project-meta"><span class="project-num">PROJECT / 03</span><span class="project-badge">👥 Power BI</span></div>
-                        <h3 class="project-title-ar ar">تقرير تحليل بيانات الموظفين</h3>
-                        <h3 class="project-title-ar en">Staff Data Analysis Report</h3>
-                        <p class="project-title-en">HR WORKFORCE ANALYTICS</p>
-                        <div class="project-accordion">
-                            <div class="acc-section open">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🏢</div><span class="acc-title ar">السياق التجاري</span><span class="acc-title en">Business Context</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><p class="ar">منظمة تسعى لفهم هيكلها الوظيفي والتوزيع الديموغرافي للموظفين وتحليل الرواتب لدعم قرارات إدارة الموارد البشرية وضمان المساواة والكفاءة التشغيلية.</p><p class="en">An organization seeking to understand its workforce structure, employee demographics, and salary analysis to support HR decisions, ensure equity, and improve operational efficiency.</p></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">💡</div><span class="acc-title ar">الرؤى الرئيسية</span><span class="acc-title en">Key Insights</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body">
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">تحليل الفروقات في الرواتب بين الأقسام للكشف عن التفاوتات</span><span class="en">Salary gap analysis across departments to reveal inequities</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">فهم التركيبة الديموغرافية الكاملة للقوى العاملة</span><span class="en">Complete understanding of workforce demographics</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">العلاقة بين العمر والحالة الاجتماعية وتأثيرها التشغيلي</span><span class="en">Relationship between age, marital status, and operational impact</span></div>
-                                </div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">📐</div><span class="acc-title ar">إطار المؤشرات</span><span class="acc-title en">KPI Framework</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="kpi-row"><div class="kpi-pill"><strong>KPI</strong><span class="ar">إجمالي الموظفين</span><span class="en">Total Employees</span></div><div class="kpi-pill"><strong>KPI</strong><span class="ar">متوسط الرواتب</span><span class="en">Avg Salary</span></div><div class="kpi-pill"><strong>KPI</strong><span class="ar">توزيع الأقسام</span><span class="en">Dept Distribution</span></div><div class="kpi-pill"><strong>KPI</strong><span class="ar">توزيع الجنس</span><span class="en">Gender Split</span></div></div></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🔧</div><span class="acc-title ar">الأدوات</span><span class="acc-title en">Tools</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="tools-chips"><span class="tool-chip">Power BI</span><span class="tool-chip">Descriptive Analysis</span><span class="tool-chip">HR Analytics</span><span class="tool-chip">Data Categorization</span></div></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-img-wrap" onclick="openLightbox('project3-staff.png')">
-                            <img src="project3-staff.png" alt="Staff Report" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="dashboard-placeholder" style="display:none;"><span class="placeholder-icon">👥</span><span class="placeholder-text">project3-staff.png</span></div>
-                            <div class="zoom-hint">🔍 اضغط للتكبير</div>
-                        </div>
-                        <div class="project-link-bar">
-                            <a href="https://app.powerbi.com/groups/me/reports/8136e9fa-f658-489b-923e-c486b8d8c92e?ctid=96d258df-1d6e-44ef-9fc7-229389309223&pbi_source=linkShare" target="_blank" rel="noopener" class="dashboard-btn">
-                                <span>📊</span><span class="ar">عرض الداشبورد</span><span class="en">View Dashboard</span> ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="scope-bar">
-                    <div class="scope-item"><span class="scope-key ar">المتغيرات</span><span class="scope-key en">Variables</span><span class="scope-val">Dept · City · Gender · Salary · Age</span></div>
-                    <div class="scope-item"><span class="scope-key ar">المجال</span><span class="scope-key en">Domain</span><span class="scope-val ar">موارد بشرية / تحليل وصفي</span><span class="scope-val en">HR / Descriptive Analytics</span></div>
-                </div>
-            </div>
+/* Skills: the original site's six capabilities */
+const skills=[['trend','تصميم أطر مؤشرات الأداء','KPI Framework Design','ربط المؤشرات بالأهداف الاستراتيجية المؤسسية','Linking indicators to institutional strategic goals'],['layers','نمذجة البيانات','Data Modeling','بناء نماذج Star Schema ومعالجة البيانات بـ SQL وPower Query','Star Schema models with SQL and Power Query'],['chart','لوحات تنفيذية للإدارة العليا','Executive Dashboard Design','تطوير لوحات تدعم صناع القرار','Dashboards tailored for senior management'],['cv','التقارير الدورية ودقة البيانات','Periodic Reporting & Data Accuracy','جمع البيانات والتحقق منها وإصدار تقارير جاهزة لاتخاذ القرار','Collecting and validating data into decision-ready reports'],['gov','مهارات داعمة','Supporting Skills','تحليل الأعمال والأنظمة، ونظم المعلومات الجغرافية (ArcGIS)','Business and systems analysis, and GIS (ArcGIS)'],['people','سرد بصري لأصحاب المصلحة','Stakeholder Data Storytelling','ربط النتائج بالأهداف المؤسسية','Connecting findings to business objectives']];
 
-            <!-- PROJECT 4 -->
-            <div class="project-card reveal">
-                <div class="project-top">
-                    <div class="project-info">
-                        <div class="project-meta"><span class="project-num">PROJECT / 04</span><span class="project-badge">🕌 Power BI</span></div>
-                        <h3 class="project-title-ar ar">لوحة مؤشرات تدفق وتوزيع الحجاج</h3>
-                        <h3 class="project-title-ar en">Pilgrim Flow & Distribution Dashboard</h3>
-                        <p class="project-title-en">PILGRIM FLOW AND DISTRIBUTION ANALYSIS</p>
-                        <div class="project-accordion">
-                            <div class="acc-section open">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🏢</div><span class="acc-title ar">السياق التجاري</span><span class="acc-title en">Business Context</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><p class="ar">جهة حكومية تسعى لتحليل بيانات أعداد الحجاج عبر السنوات لدعم التخطيط اللوجستي وإدارة الحشود، وقياس أثر مبادرات تسهيل الإجراءات مثل "طريق مكة".</p><p class="en">A government entity analyzing pilgrim data across years to support logistics planning and crowd management, measuring the impact of facilitation initiatives such as "Makkah Route."</p></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">💡</div><span class="acc-title ar">الرؤى الرئيسية</span><span class="acc-title en">Key Insights</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body">
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">رصد التغير السنوي في أعداد الحجاج داخلياً ودولياً</span><span class="en">Tracking annual change in domestic and international pilgrim numbers</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">تحليل توزيع الحجاج جغرافياً وديموغرافياً بالجنس</span><span class="en">Geographic and demographic distribution by gender</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">تقييم أثر مبادرة "طريق مكة" حسب الدولة والسنة</span><span class="en">Evaluating "Makkah Route" initiative impact by country and year</span></div>
-                                </div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🚀</div><span class="acc-title ar">الأثر التشغيلي</span><span class="acc-title en">Operational Impact</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><ul><li><span class="ar">دعم التخطيط اللوجستي وإدارة الحشود</span><span class="en">Support logistics planning and crowd management</span></li><li><span class="ar">تحسين تخصيص الموارد الخدمية</span><span class="en">Improve service resource allocation</span></li><li><span class="ar">تقييم فاعلية المبادرات الحكومية</span><span class="en">Evaluate government initiative effectiveness</span></li></ul></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🔧</div><span class="acc-title ar">الأدوات</span><span class="acc-title en">Tools</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="tools-chips"><span class="tool-chip">Power BI</span><span class="tool-chip">Trend Analysis</span><span class="tool-chip">Time Comparison</span><span class="tool-chip">Geo Analytics</span></div></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-img-wrap" onclick="openLightbox('project4-hajj.png')">
-                            <img src="project4-hajj.png" alt="Pilgrim Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="dashboard-placeholder" style="display:none;"><span class="placeholder-icon">🕌</span><span class="placeholder-text">project4-hajj.png</span></div>
-                            <div class="zoom-hint">🔍 اضغط للتكبير</div>
-                        </div>
-                        <div class="project-link-bar">
-                            <a href="https://app.powerbi.com/groups/me/reports/e1f3eeb8-312b-40d6-bb75-98616c223b85?ctid=96d258df-1d6e-44ef-9fc7-229389309223&pbi_source=linkShare" target="_blank" rel="noopener" class="dashboard-btn">
-                                <span>📊</span><span class="ar">عرض الداشبورد</span><span class="en">View Dashboard</span> ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="scope-bar">
-                    <div class="scope-item"><span class="scope-key ar">المتغيرات</span><span class="scope-key en">Variables</span><span class="scope-val">Country · Year · Gender · Category · Initiative</span></div>
-                    <div class="scope-item"><span class="scope-key ar">المجال</span><span class="scope-key en">Domain</span><span class="scope-val ar">حكومي / تشغيلي</span><span class="scope-val en">Government / Operational</span></div>
-                </div>
-            </div>
+/* Experience list */
 
-            <!-- PROJECT 5 -->
-            <div class="project-card reveal">
-                <div class="project-top">
-                    <div class="project-info">
-                        <div class="project-meta"><span class="project-num">PROJECT / 05</span><span class="project-badge">🌍 Power BI</span></div>
-                        <h3 class="project-title-ar ar">تقرير التكلفة العالمية للنظام الغذائي الصحي</h3>
-                        <h3 class="project-title-ar en">Global Cost of a Healthy Diet Report</h3>
-                        <p class="project-title-en">GLOBAL FOOD COST & NUTRITION SECURITY ANALYSIS</p>
-                        <div class="project-accordion">
-                            <div class="acc-section open">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🏢</div><span class="acc-title ar">السياق التجاري</span><span class="acc-title en">Business Context</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><p class="ar">دراسة دولية تهدف لتحليل وفهم التفاوت في تكلفة النظام الغذائي الصحي عبر الدول والمناطق الجغرافية لدعم أبحاث الأمن الغذائي وسياسات التنمية المستدامة.</p><p class="en">An international study aiming to analyze and understand the disparity in healthy diet costs across countries and regions to support food security research and sustainable development policies.</p></div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">💡</div><span class="acc-title ar">الرؤى الرئيسية</span><span class="acc-title en">Key Insights</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body">
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">مقارنة التفاوت الاقتصادي في تكلفة الغذاء بين دول العالم</span><span class="en">Comparing economic food cost disparity across countries</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">تحليل الاتجاهات الزمنية لتكلفة الغذاء الصحي عبر السنوات</span><span class="en">Time-series analysis of healthy food cost trends</span></div>
-                                    <div class="insight-item"><span class="i-icon">📍</span><span class="ar">تحديد المناطق الأعلى عبئاً من حيث التكلفة (مرتفع / متوسط)</span><span class="en">Identifying highest-cost burden regions (high/medium classification)</span></div>
-                                </div>
-                            </div>
-                            <div class="acc-section">
-                                <button class="acc-header" onclick="toggleAcc(this)"><div class="acc-header-left"><div class="acc-icon">🔧</div><span class="acc-title ar">الأدوات</span><span class="acc-title en">Tools</span></div><span class="acc-arrow">▶</span></button>
-                                <div class="acc-body"><div class="tools-chips"><span class="tool-chip">Power BI</span><span class="tool-chip">International Data Analysis</span><span class="tool-chip">Comparative Visualization</span><span class="tool-chip">PPP Analysis</span></div></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-visual">
-                        <div class="project-img-wrap" onclick="openLightbox('project5-diet.png')">
-                            <img src="project5-diet.png" alt="Global Diet Cost Report" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="dashboard-placeholder" style="display:none;"><span class="placeholder-icon">🌍</span><span class="placeholder-text">project5-diet.png</span></div>
-                            <div class="zoom-hint">🔍 اضغط للتكبير</div>
-                        </div>
-                        <div class="project-link-bar">
-                            <a href="https://app.powerbi.com/groups/me/reports/32faf097-1b4d-4309-bc68-245a777cce5b?ctid=96d258df-1d6e-44ef-9fc7-229389309223&pbi_source=linkShare" target="_blank" rel="noopener" class="dashboard-btn">
-                                <span>📊</span><span class="ar">عرض الداشبورد</span><span class="en">View Dashboard</span> ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="scope-bar">
-                    <div class="scope-item"><span class="scope-key ar">التغطية</span><span class="scope-key en">Coverage</span><span class="scope-val ar">دول متعددة / سنوات متعددة</span><span class="scope-val en">Multi-country / Multi-year</span></div>
-                    <div class="scope-item"><span class="scope-key ar">المتغيرات</span><span class="scope-key en">Variables</span><span class="scope-val">Cost (PPP & USD) · Region · Country · Year</span></div>
-                    <div class="scope-item"><span class="scope-key ar">المجال</span><span class="scope-key en">Domain</span><span class="scope-val ar">أمن غذائي / تنمية دولية</span><span class="scope-val en">Food Security / Int'l Development</span></div>
-                </div>
-            </div>
+/* Projects */
+const BI='https://app.powerbi.com/groups/me/reports/';
+const Q='?ctid=96d258df-1d6e-44ef-9fc7-229389309223&pbi_source=linkShare';
+const P=[
+ {img:'project1-ecommerce.png',url:BI+'8136e9fa-f658-489b-923e-c486b8d8c92e'+Q,tag:['مبيعات وربحية','Sales & profitability'],
+  ti:['لوحة مبيعات التجارة الإلكترونية','E-Commerce Sales Dashboard'],
+  ctx:['دراسة حالة على بيانات مفتوحة تحاكي شركة تجارة إلكترونية متعددة الفئات تسعى لفهم أداء المبيعات والربحية عبر الأرباع السنوية، وتحليل سلوك العملاء وقنوات الدفع لتحديد فرص النمو وتحسين الهوامش الربحية.','A case study on open data simulating a multi-category e-commerce company seeking to understand sales and profitability performance across quarters, analyze customer behavior and payment channels to identify growth opportunities and improve profit margins.'],
+  prob:[['تفاوت في الربحية بين الفئات دون رؤية واضحة','Profitability variation across categories without clear visibility'],['غياب رؤية شهرية واضحة لاتجاهات الربح','Lack of clear monthly view of profit trends'],['عدم تحديد الفئات والعملاء الأعلى قيمة','Top-value categories and customers not identified'],['غموض تأثير طرق الدفع على حجم المبيعات','Unclear impact of payment methods on sales volume']],
+  kpi:['Total Profit','AOV (Avg Order Value)','Monthly Profit Trend','Profit by Category'],
+  ins:[['فئة Clothing تمثل 63% من الكمية لكنها ليست الأعلى ربحية',"Clothing represents 63% of quantity but isn't the most profitable"],['فئة Printers حققت أعلى ربح رغم حجم مبيعات أقل','Printers achieved the highest profit despite lower sales volume'],['طريقة الدفع COD تمثل 44% مما يعكس اعتماداً مرتفعاً على الدفع عند الاستلام','COD represents 44%, reflecting high dependence on cash-on-delivery'],['انخفاض في الربحية خلال يونيو ويوليو يشير إلى موسمية سلبية','Profitability dip in June–July indicates negative seasonality'],['3 عملاء فقط يمثلون نسبة كبيرة من الإيرادات (Concentration Risk)','3 customers represent a large share of revenue (concentration risk)']],
+  imp:[['إعادة توجيه الحملات نحو الفئات الأعلى هامشاً','Redirect campaigns toward highest-margin categories'],['تحسين استراتيجيات الدفع وتقليل الاعتماد على COD','Improve payment strategies and reduce COD dependence'],['التخطيط للمواسم منخفضة الأداء','Plan for low-performance seasons'],['تصميم برامج ولاء للعملاء الأعلى قيمة','Design loyalty programs for highest-value customers']],
+  tools:['Power BI','DAX','Star Schema','KPI Design','Trend Analysis','Customer Segmentation'],
+  facts:[[['فترة البيانات','Data period'],['سنة كاملة','Full year']],[['المتغيرات','Key variables'],'Category · State · Customer · Payment Mode · Profit'],[['المجال','Domain'],['مبيعات / ربحية / سلوك عملاء','Sales / Profitability / Customer behavior']]]},
+ {img:'project2-courses.png',url:BI+'32faf097-1b4d-4309-bc68-245a777cce5b'+Q,tag:['تعليم وإيرادات','Education & revenue'],
+  ti:['مؤشرات أداء مبيعات الدورات 2024','Course Sales Performance Dashboard 2024'],
+  ctx:['دراسة حالة على بيانات مفتوحة تحاكي منصة تعليمية تسعى لتحليل أداء مبيعات دوراتها خلال عام 2024، وفهم مساهمة كل نوع دورة في الإيرادات الإجمالية لدعم قرارات التوسع والتسعير.',"A case study on open data simulating an educational platform analyzing its course sales in 2024 and each course type's contribution to total revenue, to support expansion and pricing decisions."],
+  prob:[['غياب رؤية واضحة للأداء الربعي ومقارنة النمو','Lack of clear quarterly performance and growth comparison'],['عدم تحديد الدورات الأعلى مبيعاً لدعم قرارات التوسع','Top-selling courses not identified to support expansion'],['غياب مؤشر شهري لقياس نمو واستقرار الإيرادات','No monthly indicator to measure revenue growth and stability']],
+  kpi:[['إجمالي الإيرادات','Total Revenue'],['متوسط الإيراد','Avg Revenue'],['عدد الدورات المباعة','Courses Sold'],['نمو ربعي','QoQ Growth']],
+  ins:[['تحديد الدورات الأعلى طلباً للتوسع والتسعير الاستراتيجي','Identified highest-demand courses for strategic expansion and pricing'],['تحليل مساهمة كل نوع دورة في إجمالي الإيرادات',"Analyzed each course type's contribution to total revenue"],['قياس استقرار الإيرادات عبر المؤشر الشهري','Measured revenue stability through monthly indicators']],
+  tools:['Power BI','KPI Design','Trend Analysis','Revenue Analytics'],
+  facts:[[['فترة البيانات','Period'],'2024 (Q1–Q4)'],[['المتغيرات','Variables'],'Course Type · Revenue · Quarters'],[['المجال','Domain'],['تعليم / إيرادات','Education / Revenue']]]},
+ {img:'project3-staff.png',url:BI+'7d117a06-6bbb-40a2-82d4-164f0d92910d'+Q,tag:['موارد بشرية','HR analytics'],
+  ti:['تقرير تحليل بيانات الموظفين','Staff Data Analysis Report'],
+  ctx:['دراسة حالة على بيانات مفتوحة تحاكي منظمة تسعى لفهم هيكلها الوظيفي والتوزيع الديموغرافي للموظفين وتحليل الرواتب لدعم قرارات إدارة الموارد البشرية وضمان المساواة والكفاءة التشغيلية.','A case study on open data simulating an organization seeking to understand its workforce structure, employee demographics, and salaries to support HR decisions, ensure equity, and improve operational efficiency.'],
+  kpi:[['إجمالي الموظفين','Total Employees'],['متوسط الرواتب','Avg Salary'],['توزيع الأقسام','Dept Distribution'],['توزيع الجنس','Gender Split']],
+  ins:[['تحليل الفروقات في الرواتب بين الأقسام للكشف عن التفاوتات','Salary gap analysis across departments to reveal inequities'],['فهم التركيبة الديموغرافية الكاملة للقوى العاملة','Complete understanding of workforce demographics'],['توزيع الموظفين حسب المدينة والقسم والفئة العمرية لدعم تخطيط القوى العاملة','Workforce distribution by city, department, and age group to support workforce planning']],
+  tools:['Power BI','Descriptive Analysis','HR Analytics','Data Categorization'],
+  facts:[[['المتغيرات','Variables'],'Dept · City · Gender · Salary · Age'],[['المجال','Domain'],['موارد بشرية / تحليل وصفي','HR / Descriptive analytics']]]},
+ {img:'project4-hajj.png',url:BI+'e1f3eeb8-312b-40d6-bb75-98616c223b85'+Q,tag:['حكومي وتشغيلي','Government & operations'],
+  ti:['لوحة مؤشرات تدفق وتوزيع الحجاج','Pilgrim Flow & Distribution Dashboard'],
+  ctx:['دراسة حالة على بيانات مفتوحة تحاكي احتياج الجهات الحكومية لتحليل بيانات أعداد الحجاج عبر السنوات لدعم التخطيط اللوجستي وإدارة الحشود، وقياس أثر مبادرات تسهيل الإجراءات مثل «طريق مكة». مدعومة بخبرة عملية في عمليات الحج وتقارير الأداء المرفوعة لوزارة الحج والعمرة.','A case study on open data reflecting how government entities analyze pilgrim data across years to support logistics planning and crowd management, measuring the impact of initiatives such as “Makkah Route.” Backed by hands-on experience in Hajj operations and reporting to the Ministry of Hajj and Umrah.'],
+  ins:[['رصد التغير السنوي في أعداد الحجاج داخلياً ودولياً','Tracking annual change in domestic and international pilgrim numbers'],['تحليل توزيع الحجاج جغرافياً وديموغرافياً بالجنس','Geographic and demographic distribution by gender'],['تقييم أثر مبادرة «طريق مكة» حسب الدولة والسنة','Evaluating “Makkah Route” impact by country and year']],
+  imp:[['دعم التخطيط اللوجستي وإدارة الحشود','Support logistics planning and crowd management'],['تحسين تخصيص الموارد الخدمية','Improve service resource allocation'],['تقييم فاعلية المبادرات الحكومية','Evaluate government initiative effectiveness']],
+  tools:['Power BI','Trend Analysis','Time Comparison','Geo Analytics'],
+  facts:[[['المتغيرات','Variables'],'Country · Year · Gender · Category · Initiative'],[['المجال','Domain'],['حكومي / تشغيلي','Government / Operational']]]},
+ {img:'project5-diet.png',url:BI+'f676de54-8d32-43c7-8ba1-7b7b96761956'+Q,tag:['أمن غذائي','Food security'],
+  ti:['التكلفة العالمية للنظام الغذائي الصحي','Global Cost of a Healthy Diet Report'],
+  ctx:['دراسة حالة على بيانات مفتوحة دولية تهدف لتحليل التفاوت في تكلفة النظام الغذائي الصحي عبر الدول والمناطق الجغرافية لدعم أبحاث الأمن الغذائي وسياسات التنمية المستدامة.','A case study on international open data analyzing the disparity in healthy diet costs across countries and regions to support food security research and sustainable development policies.'],
+  ins:[['مقارنة التفاوت الاقتصادي في تكلفة الغذاء بين دول العالم','Comparing economic food cost disparity across countries'],['تحليل الاتجاهات الزمنية لتكلفة الغذاء الصحي عبر السنوات','Time-series analysis of healthy food cost trends'],['تحديد المناطق الأعلى عبئاً من حيث التكلفة (مرتفع / متوسط)','Identifying highest-cost burden regions (high / medium)']],
+  tools:['Power BI','International Data Analysis','Comparative Visualization','PPP Analysis'],
+  facts:[[['التغطية','Coverage'],['دول متعددة / سنوات متعددة','Multi-country / Multi-year']],[['المتغيرات','Variables'],'Cost (PPP & USD) · Region · Country · Year'],[['المجال','Domain'],['أمن غذائي / تنمية دولية',"Food security / Int'l development"]]]},
+];
+const tx=v=>Array.isArray(v)?t(v[0],v[1]):v;
+/* drawn placeholder shown until the screenshot loads */
+const ph=i=>`<svg viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><rect width="160" height="90" fill="var(--panel2)"/>${[30,52,40,66,48,74,58].map((h,k)=>`<rect x="${14+k*20}" y="${80-h*.8}" width="12" height="${h*.8}" rx="2" fill="${k==(i+3)%7?'var(--accent)':'var(--teal-soft)'}"/>`).join('')}</svg>`;
 
-        </div>
-    </div>
-</section>
+const ul=a=>`<ul>${a.map(x=>`<li>${tx(x)}</li>`).join('')}</ul>`;
+const blk=(h,c,w)=>c?`<div class="blk${w?' wide':''}"><h3>${h}</h3>${c}</div>`:'';
+const dlg=$('#dlg');
+function openP(i){const p=P[i];
+  $('#dbody').innerHTML=`<div class="dlg-h"><div><span class="tag">${tx(p.tag)} · Power BI</span><h2 id="dt">${tx(p.ti)}</h2></div><button class="x" type="button" id="dx" aria-label="Close">${ic('x')}</button></div>
+  <div class="thumb">${ph(i)}<img src="${p.img}" alt="" data-fallback></div>
+  <div class="facts">${p.facts.map(f=>`<div><small>${tx(f[0])}</small><b>${tx(f[1])}</b></div>`).join('')}</div>
+  <div class="blocks">${blk(t('السياق','Business context'),`<p>${tx(p.ctx)}</p>`,1)}${p.prob?blk(t('المشكلة والهدف','Problem & objective'),ul(p.prob)):''}${p.kpi?blk(t('إطار المؤشرات','KPI framework'),`<div class="chips">${p.kpi.map(k=>`<span class="chip">${tx(k)}</span>`).join('')}</div>`):''}${blk(t('الرؤى الرئيسية','Key insights'),ul(p.ins),!p.prob&&!p.kpi)}${p.imp?blk(t('الأثر','Impact'),ul(p.imp)):''}${blk(t('الأدوات','Tools'),`<div class="chips">${p.tools.map(k=>`<span class="chip k">${k}</span>`).join('')}</div>`)}</div>
+  <div class="cta"><a class="btn pri" href="${p.url}" target="_blank" rel="noopener noreferrer">${ic('ext')}${t('افتح الداشبورد','Open dashboard')}</a></div>`;
+  dlg.showModal();$('#dx').onclick=()=>dlg.close();}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-    <div class="contact-inner">
-        <div class="contact-grid">
-            <div class="contact-left reveal">
-                <span class="section-label ar">لنتحدث</span><span class="section-label en">Let's Talk</span>
-                <h2 class="section-title"><span class="ar">هل لديك مشروع<br>بيانات يحتاج رؤية؟</span><span class="en">Have a data project<br>that needs vision?</span></h2>
-                <p class="section-desc" style="margin-top:20px;">
-                    <span class="ar">أرحب دائماً بفرص التعاون والمشاريع الجديدة في مجال تحليل البيانات، لوحات قيادية، ودعم اتخاذ القرار.</span>
-                    <span class="en">I always welcome collaboration opportunities and new projects in data analytics, executive dashboards, and decision support.</span>
-                </p>
-            </div>
-            <div class="contact-cards reveal reveal-delay-2">
-                <a href="mailto:maymariki.2@gmail.com" class="contact-card">
-                    <div class="contact-card-icon">📧</div>
-                    <div><div class="contact-card-label ar">البريد الإلكتروني</div><div class="contact-card-label en">Email</div><div class="contact-card-value">maymariki.2@gmail.com</div></div>
-                </a>
-                <a href="tel:+966509438812" class="contact-card">
-                    <div class="contact-card-icon">📱</div>
-                    <div><div class="contact-card-label ar">الهاتف</div><div class="contact-card-label en">Phone</div><div class="contact-card-value" dir="ltr">+966 509 438 812</div></div>
-                </a>
-                <a href="http://www.linkedin.com/in/may-mariki-612310221" target="_blank" rel="noopener" class="contact-card">
-                    <div class="contact-card-icon">💼</div>
-                    <div><div class="contact-card-label">LinkedIn</div><div class="contact-card-value">May Mariki</div></div>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-    <p>© 2025 <span class="ar">مي مريكي</span><span class="en">May Mariki</span> &nbsp;·&nbsp; <span class="ar">محللة بيانات تنفيذية</span><span class="en">Executive Data Analyst</span> &nbsp;·&nbsp; <span>DATA ANALYST PORTFOLIO</span></p>
-</footer>
+/* Numbers */
+$('#stats').innerHTML=kpis.map(k=>`<div class="stat${k[4]?' key':''}"><span class="n">${k[1]}</span><span>${t(k[2],k[3])}</span></div>`).join('');
+/* Skills */
+$('#skills').innerHTML=skills.map(s=>`<li class="skill"><span class="ico">${ic(s[0])}</span><b>${t(s[1],s[2])}</b><small>${t(s[3],s[4])}</small></li>`).join('');
+/* Experience rows: no time axis */
+$('#jobs').innerHTML=jobs.map((j,i)=>`<li class="job${j.now?' now':''}"><span class="when">${t(j.dar.replace('2026 – الآن','فبراير 2026'),j.d.replace(' – Present',''))}${j.now?`<em>${t('حالياً','Now')}</em>`:''}</span><div><h3>${t(j.ar,j.en)}</h3><div class="role">${t(j.rar,j.ren)}${j.sub?' · '+j.sub:''}</div></div><p>${t(j.b[0][0],j.b[0][1])}</p><span class="big n">${kpi[i][0]}<small>${t(kpi[i][1],kpi[i][2])}</small></span></li>`).join('');
+/* Projects peek list */
+$('#plist').innerHTML=P.map((p,i)=>`<li${i?'':' class="on"'}><button type="button" data-p="${i}"><span class="i n">0${i+1}</span><span><b>${tx(p.ti)}</b><small>${tx(p.tag)} · Power BI</small></span><span class="go">${ic('arrow')}</span></button></li>`).join('');
+$('#frame').innerHTML=P.map((p,i)=>`<div class="shot${i?'':' on'}">${ph(i)}<img src="${p.img}" alt="" loading="lazy" data-fallback></div>`).join('');
+const meta=i=>$('#pmeta').innerHTML=P[i].tools.map(x=>`<span class="chip">${x}</span>`).join('');
+function peek(i){document.querySelectorAll('#plist li').forEach((l,k)=>l.classList.toggle('on',k===i));document.querySelectorAll('#frame .shot').forEach((s,k)=>s.classList.toggle('on',k===i));meta(i)}
+meta(0);
+$('#plist').addEventListener('pointerover',e=>{const b=e.target.closest('[data-p]');if(b)peek(+b.dataset.p)});
+$('#plist').addEventListener('focusin',e=>{const b=e.target.closest('[data-p]');if(b)peek(+b.dataset.p)});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openP(+b.dataset.p)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* Statement: words light up as the section crosses the screen */
+const words=[...document.querySelectorAll('#quote .w')];
+const st=document.querySelector('.statement');
+function hl(){const r=st.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,(h-r.top)/(h*.9)));
+  document.querySelectorAll('#quote > span:not([style*="none"])').forEach(g=>{const ws=g.querySelectorAll('.w');const n=Math.round(p*ws.length*1.15);ws.forEach((w,k)=>w.classList.toggle('on',k<n))})}
+addEventListener('scroll',hl,{passive:true});hl();
+
+/* Menu (phone) */
+const hdr=$('#hdr'),mb=$('#menu');
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+
+/* Language */
+const root=document.documentElement;
+function setLang(l){root.dataset.lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('lang',l)}catch(e){};hl()}
+$('#lang').addEventListener('click',()=>setLang(root.dataset.lang==='ar'?'en':'ar'));
+let saved='ar';try{saved=localStorage.getItem('lang')||'ar'}catch(e){}
+setLang(saved);
+
+/* Copy buttons */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();
+  try{await navigator.clipboard.writeText(b.dataset.c);const o=b.innerHTML;b.textContent=root.dataset.lang==='ar'?'تم النسخ':'Copied';setTimeout(()=>b.innerHTML=o,1600)}catch(err){}}));
+}
+</script>
+<script>
+/* Hero animation: data flows from a dotted globe (Makkah at the centre) into a server, sorted into three categories. 8 s seamless loop. */
+{
+const cv=document.getElementById('anim');
+if(cv&&cv.getContext){
+const GD=[[-80,-138.5],[-80,-124.6],[-80,-110.8],[-80,-96.9],[-80,-83.1],[-80,-27.7],[-80,-13.8],[-80,0],[-80,13.8],[-80,27.7],[-80,41.5],[-80,55.4],[-80,69.2],[-80,83.1],[-80,96.9],[-80,110.8],[-80,124.6],[-80,138.5],[-80,152.3],[-77.6,-157.5],[-77.6,-146.3],[-77.6,-135],[-77.6,-123.8],[-77.6,-112.5],[-77.6,-101.3],[-77.6,-90],[-77.6,-78.8],[-77.6,-22.5],[-77.6,-11.3],[-77.6,0],[-77.6,11.3],[-77.6,22.5],[-77.6,33.8],[-77.6,45],[-77.6,56.3],[-77.6,67.5],[-77.6,78.8],[-77.6,90],[-77.6,101.3],[-77.6,112.5],[-77.6,123.8],[-77.6,135],[-77.6,146.3],[-77.6,157.5],[-75.2,-142.1],[-75.2,-132.6],[-75.2,-123.2],[-75.2,-113.7],[-75.2,-104.2],[-75.2,-94.7],[-75.2,-85.3],[-75.2,-75.8],[-75.2,-66.3],[-75.2,-9.5],[-75.2,0],[-75.2,9.5],[-75.2,18.9],[-75.2,28.4],[-75.2,37.9],[-75.2,47.4],[-75.2,56.8],[-75.2,66.3],[-75.2,75.8],[-75.2,85.3],[-75.2,94.7],[-75.2,104.2],[-75.2,113.7],[-75.2,123.2],[-75.2,132.6],[-75.2,142.1],[-75.2,151.6],[-75.2,161.1],[-72.8,-65.5],[-72.8,-8.2],[-72.8,0],[-72.8,8.2],[-72.8,16.4],[-72.8,24.5],[-72.8,32.7],[-72.8,40.9],[-72.8,49.1],[-72.8,57.3],[-72.8,65.5],[-72.8,73.6],[-72.8,81.8],[-72.8,90],[-72.8,98.2],[-72.8,106.4],[-72.8,114.5],[-72.8,122.7],[-72.8,130.9],[-72.8,139.1],[-72.8,147.3],[-72.8,155.5],[-72.8,163.6],[-70.4,-64.8],[-70.4,7.2],[-70.4,14.4],[-70.4,21.6],[-70.4,28.8],[-70.4,36],[-70.4,43.2],[-70.4,50.4],[-70.4,57.6],[-70.4,64.8],[-70.4,79.2],[-70.4,86.4],[-70.4,93.6],[-70.4,100.8],[-70.4,108],[-70.4,115.2],[-70.4,122.4],[-70.4,129.6],[-70.4,136.8],[-70.4,144],[-70.4,151.2],[-70.4,158.4],[-68,51.4],[-68,57.9],[-68,64.3],[-68,83.6],[-68,90],[-68,96.4],[-68,102.9],[-68,109.3],[-68,115.7],[-68,122.1],[-68,128.6],[-68,135],[-68,141.4],[-65.6,-63.9],[-51.2,-72.8],[-48.8,-74.5],[-48.8,-70.9],[-48.8,-67.3],[-46.4,-75.1],[-46.4,-71.7],[-46.4,-68.2],[-46.4,169.5],[-44,-70],[-44,-66.7],[-44,170],[-41.6,-73.9],[-41.6,-70.7],[-41.6,-67.5],[-41.6,147.9],[-41.6,173.6],[-39.2,-71.4],[-39.2,-68.3],[-39.2,-65.2],[-39.2,176.9],[-36.8,-72],[-36.8,-69],[-36.8,-66],[-36.8,-63],[-36.8,-60],[-36.8,-57],[-36.8,141],[-36.8,144],[-36.8,147],[-36.8,150],[-34.4,-69.7],[-34.4,-66.8],[-34.4,-63.9],[-34.4,-61],[-34.4,-55.2],[-34.4,20.3],[-34.4,116.1],[-34.4,119],[-34.4,139.4],[-34.4,142.3],[-34.4,145.2],[-34.4,148.1],[-34.4,151],[-32,-69.4],[-32,-66.6],[-32,-63.8],[-32,-60.9],[-32,-58.1],[-32,-55.3],[-32,-52.4],[-32,18.4],[-32,21.3],[-32,24.1],[-32,26.9],[-32,117.6],[-32,120.5],[-32,123.3],[-32,126.1],[-32,134.6],[-32,137.5],[-32,140.3],[-32,143.1],[-32,146],[-32,148.8],[-32,151.7],[-29.6,-69.2],[-29.6,-66.5],[-29.6,-63.7],[-29.6,-60.9],[-29.6,-58.2],[-29.6,-55.4],[-29.6,-52.6],[-29.6,-49.8],[-29.6,19.4],[-29.6,22.2],[-29.6,24.9],[-29.6,27.7],[-29.6,30.5],[-29.6,116.3],[-29.6,119.1],[-29.6,121.8],[-29.6,124.6],[-29.6,127.4],[-29.6,130.2],[-29.6,132.9],[-29.6,135.7],[-29.6,138.5],[-29.6,141.2],[-29.6,144],[-29.6,146.8],[-29.6,149.5],[-29.6,152.3],[-27.2,-69],[-27.2,-66.3],[-27.2,-63.6],[-27.2,-60.9],[-27.2,-58.2],[-27.2,-55.5],[-27.2,-52.8],[-27.2,-50.1],[-27.2,17.6],[-27.2,20.3],[-27.2,23],[-27.2,25.7],[-27.2,28.4],[-27.2,31.1],[-27.2,115],[-27.2,117.7],[-27.2,120.5],[-27.2,123.2],[-27.2,125.9],[-27.2,128.6],[-27.2,131.3],[-27.2,134],[-27.2,136.7],[-27.2,139.4],[-27.2,142.1],[-27.2,144.8],[-27.2,147.5],[-27.2,150.2],[-27.2,152.9],[-24.8,-68.8],[-24.8,-66.2],[-24.8,-63.5],[-24.8,-60.9],[-24.8,-58.2],[-24.8,-55.6],[-24.8,-52.9],[-24.8,-50.3],[-24.8,-47.6],[-24.8,15.9],[-24.8,18.5],[-24.8,21.2],[-24.8,23.8],[-24.8,26.5],[-24.8,29.1],[-24.8,31.8],[-24.8,45],[-24.8,113.8],[-24.8,116.5],[-24.8,119.1],[-24.8,121.8],[-24.8,124.4],[-24.8,127.1],[-24.8,129.7],[-24.8,132.4],[-24.8,135],[-24.8,137.6],[-24.8,140.3],[-24.8,142.9],[-24.8,145.6],[-24.8,148.2],[-24.8,150.9],[-22.4,-68.6],[-22.4,-66],[-22.4,-63.5],[-22.4,-60.9],[-22.4,-58.3],[-22.4,-55.7],[-22.4,-53.1],[-22.4,-50.5],[-22.4,-47.9],[-22.4,-45.3],[-22.4,-42.7],[-22.4,16.8],[-22.4,19.4],[-22.4,22],[-22.4,24.6],[-22.4,27.2],[-22.4,29.8],[-22.4,32.4],[-22.4,35],[-22.4,45.3],[-22.4,47.9],[-22.4,115.3],[-22.4,117.8],[-22.4,120.4],[-22.4,123],[-22.4,125.6],[-22.4,128.2],[-22.4,130.8],[-22.4,133.4],[-22.4,136],[-22.4,138.6],[-22.4,141.2],[-22.4,143.7],[-22.4,146.3],[-22.4,148.9],[-20,-67.7],[-20,-65.1],[-20,-62.6],[-20,-60],[-20,-57.4],[-20,-54.9],[-20,-52.3],[-20,-49.8],[-20,-47.2],[-20,-44.7],[-20,-42.1],[-20,14],[-20,16.6],[-20,19.1],[-20,21.7],[-20,24.3],[-20,26.8],[-20,29.4],[-20,31.9],[-20,34.5],[-20,44.7],[-20,47.2],[-20,121.3],[-20,123.8],[-20,126.4],[-20,128.9],[-20,131.5],[-20,134],[-20,136.6],[-20,139.1],[-20,141.7],[-20,144.3],[-20,146.8],[-17.6,-69.2],[-17.6,-66.7],[-17.6,-64.2],[-17.6,-61.7],[-17.6,-59.2],[-17.6,-56.6],[-17.6,-54.1],[-17.6,-51.6],[-17.6,-49.1],[-17.6,-46.6],[-17.6,-44.1],[-17.6,-41.5],[-17.6,13.8],[-17.6,16.4],[-17.6,18.9],[-17.6,21.4],[-17.6,23.9],[-17.6,26.4],[-17.6,29],[-17.6,31.5],[-17.6,34],[-17.6,36.5],[-17.6,44.1],[-17.6,46.6],[-17.6,49.1],[-17.6,124.6],[-17.6,127.1],[-17.6,129.7],[-17.6,132.2],[-17.6,134.7],[-17.6,137.2],[-17.6,139.7],[-17.6,142.2],[-17.6,144.8],[-17.6,177.5],[-15.2,-73.2],[-15.2,-70.8],[-15.2,-68.3],[-15.2,-65.8],[-15.2,-63.3],[-15.2,-60.8],[-15.2,-58.3],[-15.2,-55.9],[-15.2,-53.4],[-15.2,-50.9],[-15.2,-48.4],[-15.2,-45.9],[-15.2,-43.4],[-15.2,-41],[-15.2,13.7],[-15.2,16.1],[-15.2,18.6],[-15.2,21.1],[-15.2,23.6],[-15.2,26.1],[-15.2,28.6],[-15.2,31],[-15.2,33.5],[-15.2,36],[-15.2,38.5],[-15.2,48.4],[-15.2,125.4],[-15.2,127.9],[-15.2,130.3],[-15.2,132.8],[-15.2,135.3],[-15.2,142.8],[-15.2,145.2],[-12.8,-76.4],[-12.8,-74],[-12.8,-71.5],[-12.8,-69],[-12.8,-66.6],[-12.8,-64.1],[-12.8,-61.6],[-12.8,-59.2],[-12.8,-56.7],[-12.8,-54.2],[-12.8,-51.8],[-12.8,-49.3],[-12.8,-46.8],[-12.8,-44.4],[-12.8,-41.9],[-12.8,-39.5],[-12.8,14.8],[-12.8,17.3],[-12.8,19.7],[-12.8,22.2],[-12.8,24.7],[-12.8,27.1],[-12.8,29.6],[-12.8,32.1],[-12.8,34.5],[-12.8,37],[-12.8,39.5],[-12.8,49.3],[-12.8,130.7],[-12.8,133.2],[-12.8,135.6],[-12.8,143],[-10.4,-77.8],[-10.4,-75.4],[-10.4,-73],[-10.4,-70.5],[-10.4,-68.1],[-10.4,-65.7],[-10.4,-63.2],[-10.4,-60.8],[-10.4,-58.4],[-10.4,-55.9],[-10.4,-53.5],[-10.4,-51.1],[-10.4,-48.6],[-10.4,-46.2],[-10.4,-43.8],[-10.4,-41.4],[-10.4,-38.9],[-10.4,-36.5],[-10.4,14.6],[-10.4,17],[-10.4,19.5],[-10.4,21.9],[-10.4,24.3],[-10.4,26.8],[-10.4,29.2],[-10.4,31.6],[-10.4,34.1],[-10.4,36.5],[-10.4,38.9],[-8,-78.5],[-8,-76.1],[-8,-73.7],[-8,-71.3],[-8,-68.9],[-8,-66.4],[-8,-64],[-8,-61.6],[-8,-59.2],[-8,-56.8],[-8,-54.4],[-8,-51.9],[-8,-49.5],[-8,-47.1],[-8,-44.7],[-8,-42.3],[-8,-39.9],[-8,-37.4],[-8,-35],[-8,13.3],[-8,15.7],[-8,18.1],[-8,20.5],[-8,23],[-8,25.4],[-8,27.8],[-8,30.2],[-8,32.6],[-8,35],[-8,37.4],[-8,112.3],[-8,114.8],[-8,138.9],[-8,141.3],[-8,146.2],[-5.6,-80.9],[-5.6,-78.5],[-5.6,-76.1],[-5.6,-73.7],[-5.6,-71.3],[-5.6,-68.9],[-5.6,-66.4],[-5.6,-64],[-5.6,-61.6],[-5.6,-59.2],[-5.6,-56.8],[-5.6,-54.4],[-5.6,-51.9],[-5.6,-49.5],[-5.6,-47.1],[-5.6,-44.7],[-5.6,-42.3],[-5.6,-39.9],[-5.6,-37.4],[-5.6,13.3],[-5.6,15.7],[-5.6,18.1],[-5.6,20.5],[-5.6,23],[-5.6,25.4],[-5.6,27.8],[-5.6,30.2],[-5.6,32.6],[-5.6,35],[-5.6,37.4],[-5.6,105.1],[-5.6,138.9],[-5.6,141.3],[-5.6,143.8],[-5.6,146.2],[-5.6,148.6],[-5.6,151],[-3.2,-79.2],[-3.2,-76.8],[-3.2,-74.4],[-3.2,-72],[-3.2,-69.6],[-3.2,-67.2],[-3.2,-64.8],[-3.2,-62.4],[-3.2,-60],[-3.2,-57.6],[-3.2,-55.2],[-3.2,-52.8],[-3.2,-50.4],[-3.2,-48],[-3.2,-45.6],[-3.2,-43.2],[-3.2,-40.8],[-3.2,12],[-3.2,14.4],[-3.2,16.8],[-3.2,19.2],[-3.2,21.6],[-3.2,24],[-3.2,26.4],[-3.2,28.8],[-3.2,31.2],[-3.2,33.6],[-3.2,36],[-3.2,38.4],[-3.2,103.2],[-3.2,105.6],[-3.2,112.8],[-3.2,115.2],[-3.2,120],[-3.2,122.4],[-3.2,129.6],[-3.2,134.4],[-3.2,136.8],[-3.2,139.2],[-3.2,141.6],[-0.8,-79.2],[-0.8,-76.8],[-0.8,-74.4],[-0.8,-72],[-0.8,-69.6],[-0.8,-67.2],[-0.8,-64.8],[-0.8,-62.4],[-0.8,-60],[-0.8,-57.6],[-0.8,-55.2],[-0.8,-52.8],[-0.8,-50.4],[-0.8,-48],[-0.8,9.6],[-0.8,12],[-0.8,14.4],[-0.8,16.8],[-0.8,19.2],[-0.8,21.6],[-0.8,24],[-0.8,26.4],[-0.8,28.8],[-0.8,31.2],[-0.8,33.6],[-0.8,36],[-0.8,38.4],[-0.8,40.8],[-0.8,100.8],[-0.8,103.2],[-0.8,110.4],[-0.8,112.8],[-0.8,115.2],[-0.8,120],[-0.8,122.4],[-0.8,132],[1.6,-76.8],[1.6,-74.4],[1.6,-72],[1.6,-69.6],[1.6,-67.2],[1.6,-64.8],[1.6,-62.4],[1.6,-60],[1.6,-57.6],[1.6,-55.2],[1.6,-52.8],[1.6,-50.4],[1.6,9.6],[1.6,12],[1.6,14.4],[1.6,16.8],[1.6,19.2],[1.6,21.6],[1.6,24],[1.6,26.4],[1.6,28.8],[1.6,31.2],[1.6,33.6],[1.6,36],[1.6,38.4],[1.6,40.8],[1.6,43.2],[1.6,100.8],[1.6,103.2],[1.6,110.4],[1.6,112.8],[1.6,115.2],[1.6,117.6],[4,-76.8],[4,-74.4],[4,-72],[4,-69.6],[4,-67.2],[4,-64.8],[4,-62.4],[4,-60],[4,-57.6],[4,-55.2],[4,-52.8],[4,9.6],[4,12],[4,14.4],[4,16.8],[4,19.2],[4,21.6],[4,24],[4,26.4],[4,28.8],[4,31.2],[4,33.6],[4,36],[4,38.4],[4,40.8],[4,43.2],[4,45.6],[4,98.4],[4,100.8],[4,103.2],[4,115.2],[4,117.6],[6.4,-76.1],[6.4,-73.7],[6.4,-71.3],[6.4,-68.9],[6.4,-66.4],[6.4,-64],[6.4,-61.6],[6.4,-59.2],[6.4,-10.9],[6.4,-8.5],[6.4,-6],[6.4,-3.6],[6.4,-1.2],[6.4,1.2],[6.4,3.6],[6.4,6],[6.4,8.5],[6.4,10.9],[6.4,13.3],[6.4,15.7],[6.4,18.1],[6.4,20.5],[6.4,23],[6.4,25.4],[6.4,27.8],[6.4,30.2],[6.4,32.6],[6.4,35],[6.4,37.4],[6.4,39.9],[6.4,42.3],[6.4,44.7],[6.4,47.1],[6.4,80.9],[6.4,100.3],[6.4,117.2],[6.4,124.4],[8.8,-82.7],[8.8,-80.3],[8.8,-77.8],[8.8,-75.4],[8.8,-73],[8.8,-70.5],[8.8,-68.1],[8.8,-65.7],[8.8,-63.2],[8.8,-60.8],[8.8,-12.2],[8.8,-9.7],[8.8,-7.3],[8.8,-4.9],[8.8,-2.4],[8.8,0],[8.8,2.4],[8.8,4.9],[8.8,7.3],[8.8,9.7],[8.8,12.2],[8.8,14.6],[8.8,17],[8.8,19.5],[8.8,21.9],[8.8,24.3],[8.8,26.8],[8.8,29.2],[8.8,31.6],[8.8,34.1],[8.8,36.5],[8.8,38.9],[8.8,41.4],[8.8,43.8],[8.8,46.2],[8.8,48.6],[8.8,77.8],[8.8,80.3],[8.8,99.7],[11.2,-84.5],[11.2,-72.2],[11.2,-69.8],[11.2,-13.5],[11.2,-11],[11.2,-8.6],[11.2,-6.1],[11.2,-3.7],[11.2,-1.2],[11.2,1.2],[11.2,3.7],[11.2,6.1],[11.2,8.6],[11.2,11],[11.2,13.5],[11.2,15.9],[11.2,18.4],[11.2,20.8],[11.2,23.3],[11.2,25.7],[11.2,28.2],[11.2,30.6],[11.2,33.1],[11.2,35.5],[11.2,38],[11.2,40.4],[11.2,42.9],[11.2,50.2],[11.2,77.1],[11.2,79.6],[11.2,99.2],[11.2,104.1],[11.2,106.5],[13.6,-88.8],[13.6,-86.3],[13.6,-83.8],[13.6,-14.8],[13.6,-12.3],[13.6,-9.9],[13.6,-7.4],[13.6,-4.9],[13.6,-2.5],[13.6,0],[13.6,2.5],[13.6,4.9],[13.6,7.4],[13.6,9.9],[13.6,12.3],[13.6,14.8],[13.6,17.3],[13.6,19.7],[13.6,22.2],[13.6,24.7],[13.6,27.1],[13.6,29.6],[13.6,32.1],[13.6,34.5],[13.6,37],[13.6,39.5],[13.6,41.9],[13.6,44.4],[13.6,46.8],[13.6,76.4],[13.6,78.9],[13.6,98.6],[13.6,101.1],[13.6,103.6],[13.6,106],[13.6,108.5],[13.6,123.3],[16,-97.5],[16,-92.5],[16,-90],[16,-15],[16,-12.5],[16,-10],[16,-7.5],[16,-5],[16,-2.5],[16,0],[16,2.5],[16,5],[16,7.5],[16,10],[16,12.5],[16,15],[16,17.5],[16,20],[16,22.5],[16,25],[16,27.5],[16,30],[16,32.5],[16,35],[16,37.5],[16,45],[16,47.5],[16,50],[16,75],[16,77.5],[16,80],[16,95],[16,100],[16,102.5],[16,105],[16,107.5],[16,120],[18.4,-101.4],[18.4,-98.9],[18.4,-96.3],[18.4,-91.3],[18.4,-88.7],[18.4,-73.5],[18.4,-71],[18.4,-65.9],[18.4,-15.2],[18.4,-12.7],[18.4,-10.1],[18.4,-7.6],[18.4,-5.1],[18.4,-2.5],[18.4,0],[18.4,2.5],[18.4,5.1],[18.4,7.6],[18.4,10.1],[18.4,12.7],[18.4,15.2],[18.4,17.7],[18.4,20.3],[18.4,22.8],[18.4,25.4],[18.4,27.9],[18.4,30.4],[18.4,33],[18.4,35.5],[18.4,43.1],[18.4,45.6],[18.4,48.2],[18.4,50.7],[18.4,53.2],[18.4,55.8],[18.4,73.5],[18.4,76.1],[18.4,78.6],[18.4,81.1],[18.4,83.7],[18.4,96.3],[18.4,98.9],[18.4,101.4],[18.4,103.9],[18.4,109],[20.8,-105.4],[20.8,-102.9],[20.8,-100.3],[20.8,-97.7],[20.8,-90],[20.8,-87.4],[20.8,-77.1],[20.8,-15.4],[20.8,-12.9],[20.8,-10.3],[20.8,-7.7],[20.8,-5.1],[20.8,-2.6],[20.8,0],[20.8,2.6],[20.8,5.1],[20.8,7.7],[20.8,10.3],[20.8,12.9],[20.8,15.4],[20.8,18],[20.8,20.6],[20.8,23.1],[20.8,25.7],[20.8,28.3],[20.8,30.9],[20.8,33.4],[20.8,36],[20.8,41.1],[20.8,43.7],[20.8,46.3],[20.8,48.9],[20.8,51.4],[20.8,54],[20.8,56.6],[20.8,74.6],[20.8,77.1],[20.8,79.7],[20.8,82.3],[20.8,84.9],[20.8,92.6],[20.8,95.1],[20.8,97.7],[20.8,100.3],[20.8,102.9],[20.8,105.4],[20.8,110.6],[23.2,-109.6],[23.2,-104.3],[23.2,-101.7],[23.2,-99.1],[23.2,-15.7],[23.2,-13],[23.2,-10.4],[23.2,-7.8],[23.2,-5.2],[23.2,-2.6],[23.2,0],[23.2,2.6],[23.2,5.2],[23.2,7.8],[23.2,10.4],[23.2,13],[23.2,15.7],[23.2,18.3],[23.2,20.9],[23.2,23.5],[23.2,26.1],[23.2,28.7],[23.2,31.3],[23.2,33.9],[23.2,39.1],[23.2,41.7],[23.2,44.3],[23.2,47],[23.2,49.6],[23.2,52.2],[23.2,54.8],[23.2,57.4],[23.2,70.4],[23.2,73],[23.2,75.7],[23.2,78.3],[23.2,80.9],[23.2,83.5],[23.2,86.1],[23.2,88.7],[23.2,91.3],[23.2,93.9],[23.2,96.5],[23.2,99.1],[23.2,101.7],[23.2,104.3],[23.2,107],[23.2,109.6],[23.2,112.2],[23.2,114.8],[25.6,-108],[25.6,-105.3],[25.6,-102.7],[25.6,-100],[25.6,-97.3],[25.6,-14.7],[25.6,-12],[25.6,-9.3],[25.6,-6.7],[25.6,-4],[25.6,-1.3],[25.6,1.3],[25.6,4],[25.6,6.7],[25.6,9.3],[25.6,12],[25.6,14.7],[25.6,17.3],[25.6,20],[25.6,22.7],[25.6,25.3],[25.6,28],[25.6,30.7],[25.6,33.3],[25.6,38.7],[25.6,41.3],[25.6,44],[25.6,46.7],[25.6,49.3],[25.6,60],[25.6,62.7],[25.6,65.3],[25.6,68],[25.6,70.7],[25.6,73.3],[25.6,76],[25.6,78.7],[25.6,81.3],[25.6,84],[25.6,86.7],[25.6,89.3],[25.6,92],[25.6,94.7],[25.6,97.3],[25.6,100],[25.6,102.7],[25.6,105.3],[25.6,108],[25.6,110.7],[25.6,113.3],[25.6,116],[25.6,118.7],[28,-109.1],[28,-106.4],[28,-103.6],[28,-100.9],[28,-98.2],[28,-81.8],[28,-10.9],[28,-8.2],[28,-5.5],[28,-2.7],[28,0],[28,2.7],[28,5.5],[28,8.2],[28,10.9],[28,13.6],[28,16.4],[28,19.1],[28,21.8],[28,24.5],[28,27.3],[28,30],[28,32.7],[28,35.5],[28,38.2],[28,40.9],[28,43.6],[28,46.4],[28,51.8],[28,54.5],[28,57.3],[28,60],[28,62.7],[28,65.5],[28,68.2],[28,70.9],[28,73.6],[28,76.4],[28,79.1],[28,81.8],[28,84.5],[28,87.3],[28,90],[28,92.7],[28,95.5],[28,98.2],[28,100.9],[28,103.6],[28,106.4],[28,109.1],[28,111.8],[28,114.5],[28,117.3],[28,120],[30.4,-115.8],[30.4,-110.2],[30.4,-107.4],[30.4,-104.7],[30.4,-101.9],[30.4,-99.1],[30.4,-96.3],[30.4,-93.5],[30.4,-90.7],[30.4,-87.9],[30.4,-85.1],[30.4,-82.3],[30.4,-7],[30.4,-4.2],[30.4,-1.4],[30.4,1.4],[30.4,4.2],[30.4,7],[30.4,9.8],[30.4,12.6],[30.4,15.3],[30.4,18.1],[30.4,20.9],[30.4,23.7],[30.4,26.5],[30.4,29.3],[30.4,32.1],[30.4,34.9],[30.4,37.7],[30.4,40.5],[30.4,43.3],[30.4,46],[30.4,48.8],[30.4,51.6],[30.4,54.4],[30.4,57.2],[30.4,60],[30.4,62.8],[30.4,65.6],[30.4,68.4],[30.4,71.2],[30.4,74],[30.4,76.7],[30.4,79.5],[30.4,82.3],[30.4,85.1],[30.4,87.9],[30.4,90.7],[30.4,93.5],[30.4,96.3],[30.4,99.1],[30.4,101.9],[30.4,104.7],[30.4,107.4],[30.4,110.2],[30.4,113],[30.4,115.8],[30.4,118.6],[32.8,-117.1],[32.8,-114.3],[32.8,-111.4],[32.8,-108.6],[32.8,-105.7],[32.8,-102.9],[32.8,-100],[32.8,-97.1],[32.8,-94.3],[32.8,-91.4],[32.8,-88.6],[32.8,-85.7],[32.8,-82.9],[32.8,-80],[32.8,-8.6],[32.8,-5.7],[32.8,-2.9],[32.8,0],[32.8,2.9],[32.8,5.7],[32.8,8.6],[32.8,11.4],[32.8,37.1],[32.8,40],[32.8,42.9],[32.8,45.7],[32.8,48.6],[32.8,51.4],[32.8,54.3],[32.8,57.1],[32.8,60],[32.8,62.9],[32.8,65.7],[32.8,68.6],[32.8,71.4],[32.8,74.3],[32.8,77.1],[32.8,80],[32.8,82.9],[32.8,85.7],[32.8,88.6],[32.8,91.4],[32.8,94.3],[32.8,97.1],[32.8,100],[32.8,102.9],[32.8,105.7],[32.8,108.6],[32.8,111.4],[32.8,114.3],[32.8,117.1],[32.8,120],[32.8,131.4],[35.2,-118.5],[35.2,-115.6],[35.2,-112.7],[35.2,-109.8],[35.2,-106.8],[35.2,-103.9],[35.2,-101],[35.2,-98],[35.2,-95.1],[35.2,-92.2],[35.2,-89.3],[35.2,-86.3],[35.2,-83.4],[35.2,-80.5],[35.2,-77.6],[35.2,-4.4],[35.2,-1.5],[35.2,1.5],[35.2,4.4],[35.2,7.3],[35.2,10.2],[35.2,24.9],[35.2,33.7],[35.2,36.6],[35.2,39.5],[35.2,42.4],[35.2,45.4],[35.2,48.3],[35.2,51.2],[35.2,54.1],[35.2,57.1],[35.2,60],[35.2,62.9],[35.2,65.9],[35.2,68.8],[35.2,71.7],[35.2,74.6],[35.2,77.6],[35.2,80.5],[35.2,83.4],[35.2,86.3],[35.2,89.3],[35.2,92.2],[35.2,95.1],[35.2,98],[35.2,101],[35.2,103.9],[35.2,106.8],[35.2,109.8],[35.2,112.7],[35.2,115.6],[35.2,118.5],[35.2,127.3],[35.2,133.2],[35.2,136.1],[35.2,139],[37.6,-122.5],[37.6,-119.5],[37.6,-116.5],[37.6,-113.4],[37.6,-110.4],[37.6,-107.4],[37.6,-104.4],[37.6,-101.3],[37.6,-98.3],[37.6,-95.3],[37.6,-92.3],[37.6,-89.2],[37.6,-86.2],[37.6,-83.2],[37.6,-80.2],[37.6,-77.1],[37.6,-7.6],[37.6,-4.5],[37.6,-1.5],[37.6,13.6],[37.6,22.7],[37.6,28.7],[37.6,31.8],[37.6,34.8],[37.6,37.8],[37.6,40.8],[37.6,43.9],[37.6,46.9],[37.6,56],[37.6,59],[37.6,62],[37.6,65],[37.6,68.1],[37.6,71.1],[37.6,74.1],[37.6,77.1],[37.6,80.2],[37.6,83.2],[37.6,86.2],[37.6,89.2],[37.6,92.3],[37.6,95.3],[37.6,98.3],[37.6,101.3],[37.6,104.4],[37.6,107.4],[37.6,110.4],[37.6,113.4],[37.6,116.5],[37.6,128.6],[37.6,140.7],[40,-123.7],[40,-120.5],[40,-117.4],[40,-114.3],[40,-111.1],[40,-108],[40,-104.9],[40,-101.7],[40,-98.6],[40,-95.5],[40,-92.3],[40,-89.2],[40,-86.1],[40,-83],[40,-79.8],[40,-76.7],[40,-7.8],[40,-4.7],[40,-1.6],[40,20.3],[40,23.5],[40,29.7],[40,32.9],[40,36],[40,39.1],[40,42.3],[40,45.4],[40,48.5],[40,54.8],[40,57.9],[40,61],[40,64.2],[40,67.3],[40,70.4],[40,73.6],[40,76.7],[40,79.8],[40,83],[40,86.1],[40,89.2],[40,92.3],[40,95.5],[40,98.6],[40,101.7],[40,104.9],[40,108],[40,111.1],[40,114.3],[40,117.4],[40,123.7],[40,126.8],[42.4,-121.6],[42.4,-118.4],[42.4,-115.1],[42.4,-111.9],[42.4,-108.6],[42.4,-105.4],[42.4,-102.2],[42.4,-98.9],[42.4,-95.7],[42.4,-92.4],[42.4,-89.2],[42.4,-85.9],[42.4,-82.7],[42.4,-79.5],[42.4,-76.2],[42.4,-73],[42.4,-8.1],[42.4,-4.9],[42.4,-1.6],[42.4,1.6],[42.4,11.4],[42.4,21.1],[42.4,24.3],[42.4,27.6],[42.4,43.8],[42.4,47],[42.4,53.5],[42.4,56.8],[42.4,60],[42.4,63.2],[42.4,66.5],[42.4,69.7],[42.4,73],[42.4,76.2],[42.4,79.5],[42.4,82.7],[42.4,85.9],[42.4,89.2],[42.4,92.4],[42.4,95.7],[42.4,98.9],[42.4,102.2],[42.4,105.4],[42.4,108.6],[42.4,111.9],[42.4,115.1],[42.4,118.4],[42.4,121.6],[42.4,124.9],[42.4,128.1],[42.4,141.1],[44.8,-122.3],[44.8,-118.9],[44.8,-115.5],[44.8,-112.1],[44.8,-108.7],[44.8,-105.3],[44.8,-101.9],[44.8,-98.5],[44.8,-95.1],[44.8,-91.7],[44.8,-88.3],[44.8,-84.9],[44.8,-81.5],[44.8,-78.1],[44.8,-74.7],[44.8,-71.3],[44.8,-67.9],[44.8,-64.5],[44.8,0],[44.8,3.4],[44.8,6.8],[44.8,10.2],[44.8,17],[44.8,20.4],[44.8,23.8],[44.8,27.2],[44.8,34],[44.8,37.4],[44.8,40.8],[44.8,44.2],[44.8,54.3],[44.8,57.7],[44.8,61.1],[44.8,64.5],[44.8,67.9],[44.8,71.3],[44.8,74.7],[44.8,78.1],[44.8,81.5],[44.8,84.9],[44.8,88.3],[44.8,91.7],[44.8,95.1],[44.8,98.5],[44.8,101.9],[44.8,105.3],[44.8,108.7],[44.8,112.1],[44.8,115.5],[44.8,118.9],[44.8,122.3],[44.8,125.7],[44.8,129.1],[44.8,132.5],[44.8,135.8],[44.8,142.6],[47.2,-123.5],[47.2,-120],[47.2,-116.5],[47.2,-112.9],[47.2,-109.4],[47.2,-105.9],[47.2,-102.4],[47.2,-98.8],[47.2,-95.3],[47.2,-91.8],[47.2,-88.2],[47.2,-84.7],[47.2,-81.2],[47.2,-77.6],[47.2,-74.1],[47.2,-67.1],[47.2,-52.9],[47.2,0],[47.2,3.5],[47.2,7.1],[47.2,10.6],[47.2,14.1],[47.2,17.6],[47.2,21.2],[47.2,24.7],[47.2,28.2],[47.2,31.8],[47.2,35.3],[47.2,42.4],[47.2,45.9],[47.2,49.4],[47.2,52.9],[47.2,56.5],[47.2,60],[47.2,63.5],[47.2,67.1],[47.2,70.6],[47.2,74.1],[47.2,77.6],[47.2,81.2],[47.2,84.7],[47.2,88.2],[47.2,91.8],[47.2,95.3],[47.2,98.8],[47.2,102.4],[47.2,105.9],[47.2,109.4],[47.2,112.9],[47.2,116.5],[47.2,120],[47.2,123.5],[47.2,127.1],[47.2,130.6],[47.2,134.1],[47.2,137.6],[49.6,-120.6],[49.6,-116.9],[49.6,-113.2],[49.6,-109.5],[49.6,-105.8],[49.6,-102.1],[49.6,-98.4],[49.6,-94.6],[49.6,-90.9],[49.6,-87.2],[49.6,-83.5],[49.6,-79.8],[49.6,-76.1],[49.6,-72.4],[49.6,-68.7],[49.6,-57.5],[49.6,-1.9],[49.6,1.9],[49.6,5.6],[49.6,9.3],[49.6,13],[49.6,16.7],[49.6,20.4],[49.6,24.1],[49.6,27.8],[49.6,31.5],[49.6,35.3],[49.6,39],[49.6,42.7],[49.6,46.4],[49.6,50.1],[49.6,53.8],[49.6,57.5],[49.6,61.2],[49.6,64.9],[49.6,68.7],[49.6,72.4],[49.6,76.1],[49.6,79.8],[49.6,83.5],[49.6,87.2],[49.6,90.9],[49.6,94.6],[49.6,98.4],[49.6,102.1],[49.6,105.8],[49.6,109.5],[49.6,113.2],[49.6,116.9],[49.6,120.6],[49.6,124.3],[49.6,128],[49.6,131.8],[49.6,135.5],[49.6,139.2],[49.6,142.9],[52,-125.2],[52,-121.3],[52,-117.4],[52,-113.5],[52,-109.6],[52,-105.7],[52,-101.7],[52,-97.8],[52,-93.9],[52,-90],[52,-86.1],[52,-82.2],[52,-78.3],[52,-74.3],[52,-70.4],[52,-66.5],[52,-62.6],[52,-58.7],[52,-7.8],[52,-3.9],[52,0],[52,7.8],[52,11.7],[52,15.7],[52,19.6],[52,23.5],[52,27.4],[52,31.3],[52,35.2],[52,39.1],[52,43],[52,47],[52,50.9],[52,54.8],[52,58.7],[52,62.6],[52,66.5],[52,70.4],[52,74.3],[52,78.3],[52,82.2],[52,86.1],[52,90],[52,93.9],[52,97.8],[52,101.7],[52,105.7],[52,109.6],[52,113.5],[52,117.4],[52,121.3],[52,125.2],[52,129.1],[52,133],[52,137],[52,140.9],[52,156.5],[54.4,-130.3],[54.4,-126.2],[54.4,-122.1],[54.4,-117.9],[54.4,-113.8],[54.4,-109.7],[54.4,-105.5],[54.4,-101.4],[54.4,-97.2],[54.4,-93.1],[54.4,-89],[54.4,-84.8],[54.4,-76.6],[54.4,-72.4],[54.4,-68.3],[54.4,-64.1],[54.4,-60],[54.4,-6.2],[54.4,-2.1],[54.4,10.3],[54.4,18.6],[54.4,22.8],[54.4,26.9],[54.4,31],[54.4,35.2],[54.4,39.3],[54.4,43.4],[54.4,47.6],[54.4,51.7],[54.4,55.9],[54.4,60],[54.4,64.1],[54.4,68.3],[54.4,72.4],[54.4,76.6],[54.4,80.7],[54.4,84.8],[54.4,89],[54.4,93.1],[54.4,97.2],[54.4,101.4],[54.4,105.5],[54.4,109.7],[54.4,113.8],[54.4,117.9],[54.4,122.1],[54.4,126.2],[54.4,130.3],[54.4,134.5],[54.4,159.3],[56.8,-158],[56.8,-131.7],[56.8,-127.3],[56.8,-122.9],[56.8,-118.5],[56.8,-114.1],[56.8,-109.8],[56.8,-105.4],[56.8,-101],[56.8,-96.6],[56.8,-92.2],[56.8,-74.6],[56.8,-70.2],[56.8,-65.9],[56.8,-4.4],[56.8,8.8],[56.8,13.2],[56.8,22],[56.8,26.3],[56.8,30.7],[56.8,35.1],[56.8,39.5],[56.8,43.9],[56.8,48.3],[56.8,52.7],[56.8,57.1],[56.8,61.5],[56.8,65.9],[56.8,70.2],[56.8,74.6],[56.8,79],[56.8,83.4],[56.8,87.8],[56.8,92.2],[56.8,96.6],[56.8,101],[56.8,105.4],[56.8,109.8],[56.8,114.1],[56.8,118.5],[56.8,122.9],[56.8,127.3],[56.8,131.7],[56.8,136.1],[56.8,158],[56.8,162.4],[59.2,-161.3],[59.2,-156.6],[59.2,-137.9],[59.2,-133.2],[59.2,-128.6],[59.2,-123.9],[59.2,-119.2],[59.2,-114.5],[59.2,-109.9],[59.2,-105.2],[59.2,-100.5],[59.2,-95.8],[59.2,-77.1],[59.2,-72.5],[59.2,7],[59.2,11.7],[59.2,16.4],[59.2,25.7],[59.2,30.4],[59.2,35.1],[59.2,39.7],[59.2,44.4],[59.2,49.1],[59.2,53.8],[59.2,58.4],[59.2,63.1],[59.2,67.8],[59.2,72.5],[59.2,77.1],[59.2,81.8],[59.2,86.5],[59.2,91.2],[59.2,95.8],[59.2,100.5],[59.2,105.2],[59.2,109.9],[59.2,114.5],[59.2,119.2],[59.2,123.9],[59.2,128.6],[59.2,133.2],[59.2,137.9],[59.2,142.6],[59.2,151.9],[59.2,161.3],[61.6,-164.8],[61.6,-159.7],[61.6,-154.6],[61.6,-149.6],[61.6,-144.5],[61.6,-139.4],[61.6,-134.4],[61.6,-129.3],[61.6,-124.2],[61.6,-119.2],[61.6,-114.1],[61.6,-109],[61.6,-103.9],[61.6,-98.9],[61.6,-93.8],[61.6,-73.5],[61.6,-48.2],[61.6,-43.1],[61.6,7.6],[61.6,12.7],[61.6,22.8],[61.6,27.9],[61.6,33],[61.6,38],[61.6,43.1],[61.6,48.2],[61.6,53.2],[61.6,58.3],[61.6,63.4],[61.6,68.5],[61.6,73.5],[61.6,78.6],[61.6,83.7],[61.6,88.7],[61.6,93.8],[61.6,98.9],[61.6,103.9],[61.6,109],[61.6,114.1],[61.6,119.2],[61.6,124.2],[61.6,129.3],[61.6,134.4],[61.6,139.4],[61.6,144.5],[61.6,149.6],[61.6,154.6],[61.6,159.7],[61.6,164.8],[61.6,169.9],[64,-158.2],[64,-152.7],[64,-147.3],[64,-141.8],[64,-136.4],[64,-130.9],[64,-125.5],[64,-120],[64,-114.5],[64,-109.1],[64,-103.6],[64,-98.2],[64,-92.7],[64,-81.8],[64,-70.9],[64,-65.5],[64,-49.1],[64,-43.6],[64,-21.8],[64,10.9],[64,16.4],[64,27.3],[64,32.7],[64,38.2],[64,43.6],[64,49.1],[64,54.5],[64,60],[64,65.5],[64,70.9],[64,76.4],[64,81.8],[64,87.3],[64,92.7],[64,98.2],[64,103.6],[64,109.1],[64,114.5],[64,120],[64,125.5],[64,130.9],[64,136.4],[64,141.8],[64,147.3],[64,152.7],[64,158.2],[64,163.6],[64,169.1],[64,174.5],[66.4,-168],[66.4,-162],[66.4,-156],[66.4,-150],[66.4,-144],[66.4,-138],[66.4,-132],[66.4,-126],[66.4,-120],[66.4,-114],[66.4,-108],[66.4,-102],[66.4,-96],[66.4,-90],[66.4,-84],[66.4,-78],[66.4,-72],[66.4,-66],[66.4,-60],[66.4,-54],[66.4,-48],[66.4,-42],[66.4,-36],[66.4,-30],[66.4,-24],[66.4,-18],[66.4,-12],[66.4,-6],[66.4,0],[66.4,6],[66.4,12],[66.4,36],[66.4,72],[68.8,-173.3],[68.8,-166.7],[68.8,-160],[68.8,-153.3],[68.8,-146.7],[68.8,-140],[68.8,-133.3],[68.8,-126.7],[68.8,-120],[68.8,-113.3],[68.8,-106.7],[68.8,-100],[68.8,-93.3],[68.8,-86.7],[68.8,-80],[68.8,-73.3],[68.8,-66.7],[68.8,-60],[68.8,-53.3],[68.8,-46.7],[68.8,-40],[68.8,-33.3],[68.8,-26.7],[68.8,-20],[68.8,-13.3],[68.8,-6.7],[68.8,0],[68.8,6.7],[68.8,13.3],[68.8,40],[68.8,46.7],[68.8,53.3],[68.8,60],[68.8,66.7],[68.8,73.3],[71.2,-180],[71.2,-112.5],[71.2,-105],[71.2,-82.5],[71.2,-75],[71.2,-52.5],[71.2,-45],[71.2,-37.5],[71.2,-30],[71.2,-22.5],[71.2,-7.5],[71.2,0],[71.2,7.5],[71.2,15],[71.2,22.5],[71.2,30],[71.2,37.5],[71.2,45],[71.2,52.5],[71.2,60],[71.2,67.5],[71.2,75],[71.2,82.5],[71.2,90],[71.2,97.5],[71.2,105],[71.2,112.5],[71.2,120],[71.2,127.5],[71.2,135],[71.2,142.5],[71.2,150],[73.6,-120],[73.6,-94.3],[73.6,-51.4],[73.6,-42.9],[73.6,-34.3],[73.6,-25.7],[73.6,85.7],[73.6,94.3],[73.6,102.9],[73.6,111.4],[76,-100],[76,-60],[76,-50],[76,-40],[76,-30],[76,-20],[76,60],[76,100],[76,110],[76,140],[78.4,-96],[78.4,-84],[78.4,-72],[78.4,-60],[78.4,-48],[78.4,-36],[78.4,-24],[80.8,-75],[80.8,-60],[80.8,-45],[80.8,-30]];
+const x=cv.getContext('2d'),VW=960,VH=720,L=8,R=Math.PI/180;
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3),eio=t=>t<0?0:t>1?1:t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const cl=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+const probe=document.createElement('i');probe.style.display='none';cv.after(probe);
+let C={};function readColors(){const g=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+ C={bg:g('--panel'),p:g('--bg'),p2:g('--panel2'),ln:g('--line'),ink:g('--ink'),mu:g('--muted'),g:'#fdb754',dark:getComputedStyle(probe).color&&g('--ink')==='rgb(238, 241, 246)'}}
+readColors();
+const G={cx:620,cy:330,r:250},MK=[21.4,39.8],P=[[30.0,31.2],[25.2,55.3],[41.0,29.0],[19.1,72.8],[-1.3,36.8]];
+let lon0=39.8,lat0=18;
+function proj(lat,lon){const p=lat*R,l=(lon-lon0)*R,p0=lat0*R;return[G.cx+G.r*Math.cos(p)*Math.sin(l),G.cy-G.r*(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l)),Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l)]}
+const S={x:40,y:250,w:200,h:56,gap:12},F={x:140,y:222,w:160};
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const parts=[];for(let i=0;i<70;i++){const d=GD.filter(q=>Math.abs(q[1]-40)<45&&q[0]>-25&&q[0]<55);const q=d[Math.floor(rnd()*d.length)];parts.push({ll:q,ex:F.x+(rnd()-.5)*50,cy:70+rnd()*110,ph:rnd(),k:i%3,rot:rnd()*6})}
+function shape(k,X,Y,s,col,r){x.save();x.translate(X,Y);x.rotate(r||0);x.fillStyle=col;x.beginPath();if(k===0)x.rect(-s,-s,2*s,2*s);else if(k===1)x.arc(0,0,s,0,7);else{x.moveTo(0,-s*1.2);x.lineTo(s*1.1,s*.8);x.lineTo(-s*1.1,s*.8);x.closePath()}x.fill();x.restore()}
+function rr(X,Y,w,h,r){x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)}
+const col=k=>k===0?C.g:k===1?C.ink:C.mu;
+function draw(T){
+ const t=T%L,ph=t/L;
+ x.setTransform(cv.width/VW,0,0,cv.height/VH,0,0);
+ x.clearRect(0,0,VW,VH);
+ lon0=39.8+22*Math.sin(ph*2*Math.PI);
+ // globe
+ x.fillStyle=C.p;x.beginPath();x.arc(G.cx,G.cy,G.r,0,7);x.fill();x.strokeStyle=C.ln;x.lineWidth=1.5;x.stroke();
+ const hub=proj(MK[0],MK[1]),sweep=(t%4)/4*G.r*2.2;
+ for(const d of GD){const q=proj(d[0],d[1]);if(q[2]<=0)continue;const on=Math.abs(Math.hypot(q[0]-hub[0],q[1]-hub[1])-sweep)<12;
+  x.globalAlpha=.3+.7*q[2];x.fillStyle=on?C.g:C.mu;x.fillRect(q[0]-1.6,q[1]-1.6,3.2,3.2)}
+ x.globalAlpha=1;
+ P.forEach((pp,i)=>{const p=proj(pp[0],pp[1]);if(p[2]<=.05)return;const a=ease(cl((t+8-i*.4)%8,0,1.2));
+  const mx=(hub[0]+p[0])/2,my=Math.min(hub[1],p[1])-50;x.strokeStyle=C.mu;x.globalAlpha=.6;x.lineWidth=1.4;x.setLineDash([5,5]);x.lineDashOffset=-T*40;x.beginPath();x.moveTo(hub[0],hub[1]);
+  for(let k=1;k<=24;k++){const u=k/24;x.lineTo((1-u)**2*hub[0]+2*(1-u)*u*mx+u*u*p[0],(1-u)**2*hub[1]+2*(1-u)*u*my+u*u*p[1])}x.stroke();x.setLineDash([]);x.globalAlpha=1;
+  x.fillStyle=C.g;x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill();const pr=(T*.8+i*.25)%1;x.strokeStyle='rgba(242,181,58,'+(.55*(1-pr))+')';x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],5+pr*20,0,7);x.stroke()});
+ x.fillStyle=C.ink;x.beginPath();x.arc(hub[0],hub[1],7,0,7);x.fill();x.strokeStyle=C.g;x.lineWidth=3;x.beginPath();x.arc(hub[0],hub[1],12,0,7);x.stroke();
+ // server: rows fill 1-5 s, hold, empty 7.2-8 s
+ const out=1-cl(t,7.2,7.9);
+ for(let i=0;i<3;i++){const y=S.y+i*(S.h+S.gap);x.fillStyle=C.p;rr(S.x,y,S.w,S.h,10);x.fill();x.strokeStyle=C.ln;x.lineWidth=1.5;x.stroke();
+  x.fillStyle=C.bg;rr(S.x+12,y+10,124,S.h-20,4);x.fill();
+  const f=cl(t,1+i*.5,3.4+i*.5),n=Math.floor(f*14);x.globalAlpha=out;
+  for(let k=0;k<n;k++)shape(i,S.x+24+(k%7)*16,y+20+Math.floor(k/7)*16,i===1?4.6:4.2,col(i),0);
+  x.globalAlpha=1;for(let k=0;k<3;k++){x.fillStyle=k===0&&f>0&&out>0?C.g:C.ln;rr(S.x+S.w-46+k*12,y+10,6,16,3);x.fill()}}
+ x.fillStyle=C.p2;x.fillRect(S.x+16,S.y+S.h,S.w-32,S.gap);x.fillRect(S.x+16,S.y+2*S.h+S.gap,S.w-32,S.gap);
+ x.beginPath();x.moveTo(F.x-F.w/2,F.y);x.lineTo(F.x+F.w/2,F.y);x.lineTo(F.x+32,S.y);x.lineTo(F.x-32,S.y);x.closePath();x.fill();
+ x.fillStyle=C.g;rr(F.x-F.w/2-5,F.y-8,F.w+10,8,4);x.fill();
+ // particles: continuous stream, fading out near the end of the loop for a clean restart
+ const flow=cl(t,.2,.8)*(1-cl(t,5.2,6));
+ for(const q of parts){const u=(T*.35+q.ph)%1;if(u>.92)continue;const e=eio(u/.92);const s=proj(q.ll[0],q.ll[1]);if(s[2]<=0)continue;
+  const mx=(s[0]+q.ex)/2,my=Math.min(s[1],F.y)-q.cy,X=(1-e)**2*s[0]+2*(1-e)*e*mx+e*e*q.ex,Y=(1-e)**2*s[1]+2*(1-e)*e*my+e*e*(F.y-6);
+  x.globalAlpha=flow*Math.min(1,u*6,(.92-u)*10);shape(q.k,X,Y,4.2,col(q.k),q.rot+e*3)}
+ x.globalAlpha=1;
+ // outputs 4.6-6 s
+ const oa=cl(t,4.6,5.6)*out,top=S.y+3*S.h+2*S.gap,mid=560,cx=S.x+S.w/2,O=[S.x-6,cx,S.x+S.w+6];
+ if(oa>0){x.strokeStyle=C.mu;x.lineWidth=2;x.setLineDash([2,6]);x.beginPath();x.moveTo(cx,top);x.lineTo(cx,top+(mid-top)*ease(oa*2));x.stroke();
+  if(oa>.5){const e=ease((oa-.5)*2);x.beginPath();x.moveTo(cx-(S.w/2+6)*e,mid);x.lineTo(cx+(S.w/2+6)*e,mid);x.stroke();O.forEach(o=>{x.beginPath();x.moveTo(o,mid);x.lineTo(o,mid+22*e);x.stroke()})}
+  x.setLineDash([]);
+  O.forEach((o,k)=>{const a=ease(cl(t,5.3+k*.15,5.8+k*.15))*out;if(!a)return;x.strokeStyle=k===0?C.g:C.ln;x.lineWidth=2;x.setLineDash([2,5]);x.beginPath();x.arc(o,mid+52,30*a,0,7);x.stroke();x.setLineDash([]);shape(k,o,mid+52,12*a,col(k),0)})}
+}
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.width*.75*d)}
+const ro=new ResizeObserver(()=>{size();draw(last)});ro.observe(cv);
+let last=6.2,run=false,t0=0,lastC=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function loop(now){if(!run)return;const T=(now-t0)/1000;last=T;if(now-lastC>1000){readColors();lastC=now}draw(T);requestAnimationFrame(loop)}
+function start(){if(run||still.matches||!cv.offsetParent)return;run=true;t0=performance.now()-last*1000;requestAnimationFrame(loop)}
+function stop(){run=false}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()));io.observe(cv);
+addEventListener('hashchange',()=>setTimeout(()=>{stop();start()},50));
+document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+const mo=new MutationObserver(()=>{readColors();draw(last)});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();draw(last)});
+size();draw(last);start();
+}
+}
+
+</script>
 
 <script>
-function toggleTheme() {
-    const html = document.documentElement;
-    const isDark = html.getAttribute('data-theme') === 'dark';
-    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    document.getElementById('themeIcon').textContent = isDark ? '☾' : '☀';
-    localStorage.setItem('theme', isDark ? 'light' : 'dark');
-}
-function toggleLang() {
-    const html = document.documentElement;
-    const isAr = html.getAttribute('data-lang') === 'ar';
-    const newLang = isAr ? 'en' : 'ar';
-    html.setAttribute('data-lang', newLang);
-    html.setAttribute('lang', newLang);
-    html.setAttribute('dir', isAr ? 'ltr' : 'rtl');
-    localStorage.setItem('lang', newLang);
-    document.querySelectorAll('.ar').forEach(el => { el.style.display = newLang === 'ar' ? '' : 'none'; });
-    document.querySelectorAll('.en').forEach(el => { el.style.display = newLang === 'en' ? '' : 'none'; });
-}
-function toggleAcc(btn) {
-    btn.closest('.acc-section').classList.toggle('open');
-}
-function openLightbox(src) {
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-}
-function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+/* Images: if a project picture is missing, keep the drawn placeholder */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.hasAttribute('data-fallback'))i.remove()},true);
+document.querySelectorAll('img[data-fallback]').forEach(i=>{if(i.complete&&!i.naturalWidth)i.remove()});
 
-const nav = document.getElementById('mainNav');
-window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
-}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-});
-
-(function() {
-    const savedTheme = localStorage.getItem('theme');
-    const savedLang = localStorage.getItem('lang');
-    if (savedTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.getElementById('themeIcon').textContent = '☀'; }
-    if (savedLang === 'en') { document.documentElement.setAttribute('data-lang', 'en'); document.documentElement.setAttribute('lang', 'en'); document.documentElement.setAttribute('dir', 'ltr'); }
-    const lang = document.documentElement.getAttribute('data-lang') || 'ar';
-    document.querySelectorAll('.ar').forEach(el => { el.style.display = lang === 'ar' ? '' : 'none'; });
-    document.querySelectorAll('.en').forEach(el => { el.style.display = lang === 'en' ? '' : 'none'; });
-})();
+/* Visitor counter: GoatCounter (free, no cookies, no consent banner needed).
+   Put your GoatCounter code here, e.g. 'maymariki' for https://maymariki.goatcounter.com */
+const GC_CODE='maymariki';
+if(GC_CODE&&/^[a-z0-9-]+$/.test(GC_CODE)&&location.protocol==='https:'){
+  window.goatcounter={endpoint:'https://'+GC_CODE+'.goatcounter.com/count'};
+  const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';document.head.appendChild(sc);
+  /* Count clicks that matter: projects opened, contact used, dashboards opened */
+  const ev=(path,title)=>{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true})};
+  document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;
+    if(a.dataset.p)ev('project-'+(+a.dataset.p+1),'Project opened');
+    else if(a.classList.contains('copy'))ev('copy-'+(a.dataset.c.includes('@')?'email':'phone'),'Contact copied');
+    else if(a.href&&a.href.startsWith('mailto:'))ev('click-email','Email clicked');
+    else if(a.href&&a.href.startsWith('tel:'))ev('click-phone','Phone clicked');
+    else if(a.href&&a.href.includes('linkedin.com'))ev('click-linkedin','LinkedIn clicked');
+    else if(a.href&&a.href.includes('powerbi.com'))ev('click-powerbi','Power BI opened');
+  },true);
+}
 </script>
 </body>
 </html>
